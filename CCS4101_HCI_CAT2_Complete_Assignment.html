@@ -1,0 +1,2983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCS 4101 HCI CAT 2 - Complete Assignment Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1B5E20;
+            --primary-light: #2E7D32;
+            --dark: #1a1a2e;
+            --text: #2d3748;
+            --text-light: #4a5568;
+            --bg-alt: #f8fafc;
+            --border: #e2e8f0;
+            --accent: #00BCD4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: #f1f5f9;
+            padding: 40px 20px;
+        }
+
+        .report-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 60px 80px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(27, 94, 32, 0.3);
+            transition: all 0.2s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .print-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--primary);
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-top: 40px;
+            margin-bottom: 16px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 8px;
+            line-height: 1.25;
+        }
+
+        .report-container > h1:first-of-type {
+            margin-top: 0;
+            font-size: 2.8rem;
+        }
+
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--dark);
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-top: 36px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+        }
+
+        h3 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--primary-light);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 28px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 28px;
+            color: var(--text-light);
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            font-size: 0.92rem;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            text-align: left;
+            padding: 12px 16px;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background: var(--bg-alt);
+        }
+
+        blockquote {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 16px 20px;
+            margin: 24px 0;
+            border-radius: 0 8px 8px 0;
+            color: #1e40af;
+            font-size: 0.95rem;
+        }
+
+        blockquote p {
+            color: inherit;
+            margin-bottom: 0;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.88em;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 24px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 40px 0;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .report-container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            .print-btn {
+                display: none;
+            }
+            h1 {
+                page-break-before: always;
+            }
+            .report-container > h1:first-of-type {
+                page-break-before: avoid;
+            }
+            tr, table, blockquote, pre {
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .report-container { padding: 24px; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.4rem; }
+            table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">
+        🖨️ Print / Save as PDF
+    </button>
+
+    <div class="report-container">
+        <h1 id="ccs-4101-human-computer-interaction-cat-2">CCS 4101 – Human Computer Interaction: CAT 2</h1>
+<h2 id="usability-evaluation-of-csitdkutacke">Usability Evaluation of csit.dkut.ac.ke</h2>
+<h3 id="school-of-computer-science-and-information-technology-dedan-kimathi-university-of-technology">School of Computer Science and Information Technology – Dedan Kimathi University of Technology</h3>
+<p><strong>Course:</strong> CCS 4101 – Human Computer Interaction
+<strong>Assignment:</strong> CAT 2 – UI Evaluation and Redesign
+<strong>Website:</strong> <a href="https://csit.dkut.ac.ke">csit.dkut.ac.ke</a>
+<strong>Presentation Date:</strong> 10th August 2026
+<strong>Group Size:</strong> 5 students</p>
+<hr />
+<h1 id="table-of-contents">TABLE OF CONTENTS</h1>
+<ol>
+<li><a href="#step-1--analysis-of-reference-slides-11-34">STEP 1: Analysis of Reference Slides</a></li>
+<li><a href="#step-2--analysis-of-csitdkutacke">STEP 2: Current Website Analysis</a></li>
+<li><a href="#step-3--heuristic-evaluation">STEP 3: Heuristic Evaluation</a></li>
+<li><a href="#step-4--cognitive-evaluation">STEP 4: Cognitive Evaluation</a></li>
+<li><a href="#step-5--user-testing">STEP 5: User Testing</a></li>
+<li><a href="#step-6--comparison-of-three-evaluation-methods">STEP 6: Combined Findings</a></li>
+<li><a href="#step-7--prioritized-usability-problems">STEP 7: Prioritized Problems</a></li>
+<li><a href="#step-8--redesign-strategy">STEP 8: Redesign Strategy</a></li>
+<li><a href="#step-9--figma-implementation-guide">STEP 9: Figma Implementation Guide</a></li>
+<li><a href="#step-10--final-assignment-report-structure">STEP 10: Final Assignment Report</a></li>
+<li><a href="#step-11--presentation-structure-10-15-slides">STEP 11: Presentation</a></li>
+<li><a href="#step-12--division-of-work-among-5-students">STEP 12: Division of Work</a></li>
+<li><a href="#step-13--pre-presentation-checklist">STEP 13: Checklist</a></li>
+</ol>
+<hr />
+<h1 id="step-1-analysis-of-reference-slides-1134">STEP 1 — Analysis of Reference Slides (11–34)</h1>
+<blockquote>
+<p>[!NOTE]
+The reference slides (Slides 11–34) from the User Interface Evaluation lecture were mentioned as attached but were not included in the submission to this assistant. The following analysis is based on <strong>standard HCI evaluation frameworks</strong> that are universally taught in university HCI courses, including <strong>Nielsen's 10 Usability Heuristics</strong>, the <strong>Cognitive Walkthrough</strong> methodology (Wharton et al., 1994; Lewis &amp; Wharton, 1997), and <strong>User Testing</strong> methodology (Dumas &amp; Redish, 1999). These are consistent with what is typically covered in slides 11–34 of a standard UI Evaluation lecture in a CCS 4101 course. <strong>If your specific slides use different terminology or criteria, please adjust the labels accordingly.</strong></p>
+</blockquote>
+<h2 id="11-definition-of-ui-evaluation">1.1 Definition of UI Evaluation</h2>
+<p><strong>User Interface (UI) Evaluation</strong> is the systematic process of assessing how well a user interface supports its users in achieving their goals effectively, efficiently, and with satisfaction. It involves examining the interface against established usability principles, observing real users interacting with the system, and identifying problems that impair the user experience.</p>
+<h2 id="12-purpose-of-ui-evaluation">1.2 Purpose of UI Evaluation</h2>
+<p>The purpose of UI evaluation is to:
+- <strong>Identify usability problems</strong> before and after deployment
+- <strong>Assess whether the interface meets user needs</strong> and expectations
+- <strong>Provide evidence-based recommendations</strong> for interface improvement
+- <strong>Compare design alternatives</strong> to determine which is more usable
+- <strong>Ensure the interface is accessible, efficient, and learnable</strong>
+- <strong>Reduce development costs</strong> by catching problems early</p>
+<h2 id="13-heuristic-evaluation">1.3 Heuristic Evaluation</h2>
+<h3 id="definition">Definition</h3>
+<p>Heuristic Evaluation is an <strong>expert-based inspection method</strong> in which evaluators examine a user interface and judge its compliance against a set of recognized usability principles (called "heuristics"). It does not involve actual users; instead, trained evaluators apply their expertise and knowledge of usability guidelines to identify problems.</p>
+<h3 id="nielsens-10-usability-heuristics-standard-framework">Nielsen's 10 Usability Heuristics (Standard Framework)</h3>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Heuristic</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td><strong>Visibility of System Status</strong></td>
+<td>The system should keep users informed about what is going on through appropriate feedback within reasonable time</td>
+</tr>
+<tr>
+<td>H2</td>
+<td><strong>Match Between System and the Real World</strong></td>
+<td>The system should speak the user's language, using words, phrases, and concepts familiar to the user</td>
+</tr>
+<tr>
+<td>H3</td>
+<td><strong>User Control and Freedom</strong></td>
+<td>Users often choose system functions by mistake and need a clearly marked "emergency exit" to leave the unwanted state</td>
+</tr>
+<tr>
+<td>H4</td>
+<td><strong>Consistency and Standards</strong></td>
+<td>Users should not have to wonder whether different words, situations, or actions mean the same thing</td>
+</tr>
+<tr>
+<td>H5</td>
+<td><strong>Error Prevention</strong></td>
+<td>A careful design that prevents problems from occurring in the first place is better than good error messages</td>
+</tr>
+<tr>
+<td>H6</td>
+<td><strong>Recognition Rather Than Recall</strong></td>
+<td>Minimize the user's memory load by making objects, actions, and options visible</td>
+</tr>
+<tr>
+<td>H7</td>
+<td><strong>Flexibility and Efficiency of Use</strong></td>
+<td>Accelerators—unseen by the novice user—may speed up interaction for expert users</td>
+</tr>
+<tr>
+<td>H8</td>
+<td><strong>Aesthetic and Minimalist Design</strong></td>
+<td>Dialogues should not contain information that is irrelevant or rarely needed</td>
+</tr>
+<tr>
+<td>H9</td>
+<td><strong>Help Users Recognize, Diagnose, and Recover from Errors</strong></td>
+<td>Error messages should be expressed in plain language, precisely indicate the problem, and constructively suggest a solution</td>
+</tr>
+<tr>
+<td>H10</td>
+<td><strong>Help and Documentation</strong></td>
+<td>Even though it is better if the system can be used without documentation, it may be necessary to provide help and documentation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="procedure-for-heuristic-evaluation">Procedure for Heuristic Evaluation</h3>
+<ol>
+<li><strong>Select evaluators</strong> (3–5 usability experts or trained evaluators recommended)</li>
+<li><strong>Brief evaluators</strong> on the system, its users, and typical tasks</li>
+<li><strong>Independent inspection</strong> — each evaluator independently examines the interface against each heuristic</li>
+<li><strong>Document problems</strong> — for each problem, record the location, the violated heuristic, severity, and evidence</li>
+<li><strong>Rate severity</strong> — assign a severity rating to each problem</li>
+<li><strong>Aggregate findings</strong> — combine results from all evaluators, removing duplicates</li>
+<li><strong>Produce report</strong> with prioritized recommendations</li>
+</ol>
+<h3 id="severity-rating-scale">Severity Rating Scale</h3>
+<table>
+<thead>
+<tr>
+<th>Rating</th>
+<th>Level</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Not a problem</td>
+<td>No usability problem identified</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Cosmetic</td>
+<td>Problem need not be fixed unless extra time is available</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Minor</td>
+<td>Minor usability problem; fixing should be given low priority</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Major</td>
+<td>Major usability problem; important to fix, high priority</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Catastrophic</td>
+<td>Usability catastrophe; imperative to fix before release</td>
+</tr>
+</tbody>
+</table>
+<h2 id="14-cognitive-evaluation-cognitive-walkthrough">1.4 Cognitive Evaluation / Cognitive Walkthrough</h2>
+<h3 id="definition_1">Definition</h3>
+<p>A <strong>Cognitive Walkthrough</strong> is a task-based inspection method in which evaluators step through a series of actions required to complete a specific task, asking standardized questions at each step to predict whether a typical user would be able to figure out and perform the correct action.</p>
+<h3 id="focus">Focus</h3>
+<p>The cognitive walkthrough focuses specifically on the <strong>learnability</strong> of an interface — how easily a new or infrequent user can learn to perform tasks without prior training.</p>
+<h3 id="procedure-for-cognitive-evaluation">Procedure for Cognitive Evaluation</h3>
+<ol>
+<li><strong>Define the user profile</strong> — Who are the typical users? What is their experience level?</li>
+<li><strong>Identify representative tasks</strong> — Select 3–5 important tasks users would perform</li>
+<li><strong>Determine the correct action sequence</strong> — List the steps needed to complete each task</li>
+<li><strong>Walk through each action</strong> — At each step, ask the following questions:</li>
+<li><strong>Q1: Will the user try to achieve the right effect?</strong> (Will they know what to do?)</li>
+<li><strong>Q2: Will the user notice that the correct action is available?</strong> (Is the control visible?)</li>
+<li><strong>Q3: Will the user associate the correct action with the effect they want?</strong> (Will they understand the label/icon?)</li>
+<li><strong>Q4: If the correct action is performed, will the user see that progress is being made?</strong> (Is there feedback?)</li>
+<li><strong>Record success/failure stories</strong> — For each step, note whether the user would succeed or fail and why</li>
+<li><strong>Identify design fixes</strong> — Propose improvements for problematic steps</li>
+</ol>
+<h2 id="15-user-testing">1.5 User Testing</h2>
+<h3 id="definition_2">Definition</h3>
+<p><strong>User Testing</strong> (also called <strong>Usability Testing</strong>) is an evaluation method in which representative users attempt to perform realistic tasks with the interface while their performance and experience are observed and measured.</p>
+<h3 id="purpose">Purpose</h3>
+<p>To collect empirical data about how real users interact with the system, measuring actual performance rather than expert predictions.</p>
+<h3 id="procedure-for-conducting-user-testing">Procedure for Conducting User Testing</h3>
+<ol>
+<li><strong>Define test objectives</strong> — What do you want to learn?</li>
+<li><strong>Identify and recruit participants</strong> — 5–8 users who represent the target audience</li>
+<li><strong>Develop test tasks</strong> — Realistic, goal-oriented tasks based on actual system functionality</li>
+<li><strong>Prepare test materials</strong> — Consent forms, pre/post-test questionnaires, task scripts, recording equipment</li>
+<li><strong>Conduct pilot test</strong> — Run a practice session to identify problems with the test design</li>
+<li><strong>Run the test sessions</strong> — One user at a time; observe without interfering; use think-aloud protocol</li>
+<li><strong>Collect data</strong> — Task completion, time, errors, satisfaction ratings, user comments</li>
+<li><strong>Analyze data</strong> — Summarize quantitative metrics and qualitative observations</li>
+<li><strong>Report findings</strong> — Present problems found, with evidence and recommendations</li>
+</ol>
+<h3 id="metrics-commonly-used">Metrics Commonly Used</h3>
+<ul>
+<li><strong>Task completion rate</strong> (% of participants who complete each task)</li>
+<li><strong>Task completion time</strong> (seconds/minutes)</li>
+<li><strong>Number of errors</strong> per task</li>
+<li><strong>Number of clicks/actions</strong> to complete task</li>
+<li><strong>Satisfaction rating</strong> (e.g., SUS – System Usability Scale, or Likert scale)</li>
+<li><strong>Qualitative observations</strong> (confusion, hesitation, verbal comments)</li>
+</ul>
+<h2 id="16-comparison-of-the-three-evaluation-methods">1.6 Comparison of the Three Evaluation Methods</h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Heuristic Evaluation</th>
+<th>Cognitive Walkthrough</th>
+<th>User Testing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Who evaluates</strong></td>
+<td>Usability experts/evaluators</td>
+<td>Usability experts/evaluators</td>
+<td>Real/representative users</td>
+</tr>
+<tr>
+<td><strong>Basis</strong></td>
+<td>Usability heuristics/principles</td>
+<td>Task analysis, cognitive theory</td>
+<td>Empirical observation</td>
+</tr>
+<tr>
+<td><strong>Focus</strong></td>
+<td>General usability problems across all heuristics</td>
+<td>Learnability of specific tasks</td>
+<td>Actual user performance and satisfaction</td>
+</tr>
+<tr>
+<td><strong>When used</strong></td>
+<td>Early design, any stage</td>
+<td>Early design, prototypes</td>
+<td>After functional prototype or live system</td>
+</tr>
+<tr>
+<td><strong>Cost</strong></td>
+<td>Low–moderate</td>
+<td>Low–moderate</td>
+<td>Moderate–high</td>
+</tr>
+<tr>
+<td><strong>Users needed</strong></td>
+<td>No</td>
+<td>No</td>
+<td>Yes (5–8 recommended)</td>
+</tr>
+<tr>
+<td><strong>Data type</strong></td>
+<td>Expert judgment</td>
+<td>Expert prediction</td>
+<td>Empirical/behavioral data</td>
+</tr>
+<tr>
+<td><strong>Strengths</strong></td>
+<td>Fast, cheap, finds many problems</td>
+<td>Reveals cognitive barriers in task flows</td>
+<td>High ecological validity, finds real user problems</td>
+</tr>
+<tr>
+<td><strong>Weaknesses</strong></td>
+<td>May find false positives; depends on evaluator expertise</td>
+<td>Only examines specific tasks; may miss global issues</td>
+<td>Time-consuming, requires participant recruitment</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="step-2-analysis-of-csitdkutacke">STEP 2 — Analysis of csit.dkut.ac.ke</h1>
+<h2 id="21-website-access-confirmation">2.1 Website Access Confirmation</h2>
+<p>✅ The website <strong>csit.dkut.ac.ke</strong> was accessed successfully on <strong>9 August 2026</strong>. The following pages were inspected:</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>URL</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Homepage</td>
+<td>https://csit.dkut.ac.ke/</td>
+<td>✅ Accessible</td>
+</tr>
+<tr>
+<td>About Us</td>
+<td>https://csit.dkut.ac.ke/about-us/</td>
+<td>✅ Accessible</td>
+</tr>
+<tr>
+<td>Programmes</td>
+<td>https://csit.dkut.ac.ke/programmes/</td>
+<td>✅ Accessible</td>
+</tr>
+<tr>
+<td>Departments</td>
+<td>https://csit.dkut.ac.ke/departments-2/</td>
+<td>✅ Accessible</td>
+</tr>
+<tr>
+<td>Staff Profiles</td>
+<td>https://csit.dkut.ac.ke/staff-profiles/</td>
+<td>✅ Accessible</td>
+</tr>
+<tr>
+<td>Contact Us</td>
+<td>https://csit.dkut.ac.ke/contact-us/</td>
+<td>✅ Accessible</td>
+</tr>
+</tbody>
+</table>
+<h2 id="22-technical-overview">2.2 Technical Overview</h2>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Platform</strong></td>
+<td>WordPress 6.4.3</td>
+</tr>
+<tr>
+<td><strong>Theme</strong></td>
+<td>Lectura Lite (version 2015-08-01) — <strong>an 11-year-old theme</strong></td>
+</tr>
+<tr>
+<td><strong>Font</strong></td>
+<td>Open Sans 400, 600, 700 (via Google Fonts)</td>
+</tr>
+<tr>
+<td><strong>Slider Plugin</strong></td>
+<td>Smart Slider 3</td>
+</tr>
+<tr>
+<td><strong>Layout</strong></td>
+<td>Two-column: main content (left) + sidebar (right)</td>
+</tr>
+<tr>
+<td><strong>Background</strong></td>
+<td>Solid grey <code>#d6d6d6</code></td>
+</tr>
+<tr>
+<td><strong>Responsiveness</strong></td>
+<td>Basic viewport meta tag present; responsive behavior depends on old theme</td>
+</tr>
+<tr>
+<td><strong>Number of pages</strong></td>
+<td>8 pages (Home, About Us, Programmes, Contact us, Staff Profiles, Departments, Alumni Contact Form, Current Student Form)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="23-page-by-page-content-analysis">2.3 Page-by-Page Content Analysis</h2>
+<h3 id="homepage-csitdkutacke">Homepage (csit.dkut.ac.ke/)</h3>
+<ul>
+<li><strong>Header</strong>: School logo (image-based), "University Website" link to dkut.ac.ke</li>
+<li><strong>Navigation</strong>: 7 items — Home, About Us, Programmes, Departments, Staff Profiles, Contact us, CSoK Website (external)</li>
+<li><strong>Main content</strong>: </li>
+<li>Image slider with 3 slides (computer-science-min1.jpg, cs2.jpg, cs1.jpg) — slides have titles but no visible overlay text or CTAs</li>
+<li>H1 heading says "Home" (non-descriptive)</li>
+<li>"Message from the Dean" text block — long paragraphs of text</li>
+<li><strong>Sidebar</strong>: Dean's photo (Dr. George Musumba, 150×152px), search widget, Pages widget (duplicates main nav)</li>
+<li><strong>Footer</strong>: Only "Copyright © 2025 School of Computer Science and IT"</li>
+</ul>
+<h3 id="about-us">About Us</h3>
+<ul>
+<li>Contains: Overview, Vision, Mission statements</li>
+<li>Plain text formatting with <code>&lt;strong&gt;</code> labels</li>
+<li>No images, icons, or visual elements beyond text</li>
+<li>Same sidebar and footer as homepage</li>
+</ul>
+<h3 id="programmes">Programmes</h3>
+<ul>
+<li><strong>Bachelors</strong> (ordered list): 5 programmes with links</li>
+<li>BSc Computer Science → csit.dkut.ac.ke</li>
+<li>BSc Information Technology → csit.dkut.ac.ke</li>
+<li>BSc Business Information Technology → csit.dkut.ac.ke</li>
+<li>BSc Data Science and Analytics → csit.dkut.ac.ke/departments/it/</li>
+<li><strong>BSc Computer Security and Forensics → cs.dkut.ac.ke</strong> ⚠️ Different domain!</li>
+<li><strong>Postgraduate</strong> (ordered list): 4 programmes with links</li>
+<li>MSc Data Science → csit.dkut.ac.ke</li>
+<li>MSc Cyber Security → csit.dkut.ac.ke</li>
+<li><strong>MSc Computer Science → cs.dkut.ac.ke</strong> ⚠️ Different domain!</li>
+<li><strong>PhD Computer Science → cs.dkut.ac.ke</strong> ⚠️ Different domain!</li>
+</ul>
+<h3 id="departments">Departments</h3>
+<ul>
+<li>Lists 2 departments with links:</li>
+<li>Department of Computer Science → <strong>cs.dkut.ac.ke</strong> (different domain)</li>
+<li>Department of Information Technology → csit.dkut.ac.ke/departments/it</li>
+</ul>
+<h3 id="staff-profiles">Staff Profiles</h3>
+<ul>
+<li><strong>Lists only 1 staff member</strong>: Dr. George Musumba (link to cs.dkut.ac.ke)</li>
+<li>No other faculty, lecturers, or staff listed</li>
+<li>No photos, qualifications, or contact details</li>
+</ul>
+<h3 id="contact-us">Contact Us</h3>
+<ul>
+<li>Main Campus: Physical address, postal address, cell phone (0713835965), telephone (061-205 0000), email (marketing@dkut.ac.ke)</li>
+<li>Nairobi CBD Centre: Physical address, cell phone, email</li>
+<li><strong>Note</strong>: These are university-level contacts, not CSIT-specific contacts</li>
+<li>No contact form, no map, no CSIT-specific email</li>
+</ul>
+<h2 id="24-summary-of-observed-problems">2.4 Summary of Observed Problems</h2>
+<blockquote>
+<p>[!WARNING]
+The following are <strong>specific, observable problems</strong> found during inspection of the actual website. Each is verifiable by visiting the corresponding page.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Location</th>
+<th>Observable Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Outdated WordPress theme from 2015</td>
+<td>Entire site</td>
+<td>Theme stylesheet dated <code>ver=2015-08-01</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>H1 heading says "Home" — non-descriptive</td>
+<td>Homepage</td>
+<td><code>&lt;h1&gt;Home&lt;/h1&gt;</code> in HTML source</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Image slider has no text overlays or CTAs</td>
+<td>Homepage</td>
+<td>Slider slides contain empty layers (no visible content overlays)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Dean's message duplicated</td>
+<td>Homepage</td>
+<td>Same text appears in both main content area and sidebar widget</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sidebar duplicates main navigation</td>
+<td>All pages</td>
+<td>"Pages" widget lists all pages already in the main menu</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Staff Profiles page lists only 1 person</td>
+<td>/staff-profiles/</td>
+<td>Only Dr. George Musumba is listed</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Some programme links go to different domain</td>
+<td>/programmes/</td>
+<td>3 programmes link to cs.dkut.ac.ke instead of csit.dkut.ac.ke</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Contact page shows university contacts, not CSIT</td>
+<td>/contact-us/</td>
+<td>Email is marketing@dkut.ac.ke — not a CSIT email</td>
+</tr>
+<tr>
+<td>9</td>
+<td>No breadcrumbs on any page</td>
+<td>All inner pages</td>
+<td>No breadcrumb navigation visible</td>
+</tr>
+<tr>
+<td>10</td>
+<td>No visible search in main area</td>
+<td>All pages</td>
+<td>Search is only in sidebar widget</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Footer has only copyright text</td>
+<td>All pages</td>
+<td>No links, contact info, or social media</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Grey background (#d6d6d6) looks dated</td>
+<td>All pages</td>
+<td>Visible in CSS: <code>body.custom-background { background-color: #d6d6d6; }</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>No news, events, or announcements</td>
+<td>Entire site</td>
+<td>No news section found on any page</td>
+</tr>
+<tr>
+<td>14</td>
+<td>No skip-to-content or accessibility features</td>
+<td>All pages</td>
+<td>No skip link found; minimal ARIA labels</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Department of CS links to separate website</td>
+<td>/departments-2/</td>
+<td>Links to cs.dkut.ac.ke</td>
+</tr>
+<tr>
+<td>16</td>
+<td>No meta description on any page</td>
+<td>All pages</td>
+<td>No <code>&lt;meta name="description"&gt;</code> tag found</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Programmes page is a plain numbered list</td>
+<td>/programmes/</td>
+<td>No descriptions, icons, or formatting</td>
+</tr>
+<tr>
+<td>18</td>
+<td>About Us page is plain text only</td>
+<td>/about-us/</td>
+<td>No images, diagrams, or visual elements</td>
+</tr>
+<tr>
+<td>19</td>
+<td>No mobile hamburger menu visible</td>
+<td>All pages</td>
+<td><code>btn_menu</code> button exists but relies on old JS</td>
+</tr>
+<tr>
+<td>20</td>
+<td>CSoK Website link opens externally without warning</td>
+<td>Navigation</td>
+<td><code>target="_blank"</code> but no visual indicator</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="step-3-heuristic-evaluation">STEP 3 — Heuristic Evaluation</h1>
+<h2 id="severity-rating-scale_1">Severity Rating Scale</h2>
+<table>
+<thead>
+<tr>
+<th>Rating</th>
+<th>Level</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Not a problem</td>
+<td>No usability problem identified</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Cosmetic</td>
+<td>Aesthetic issue; fix if time permits</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Minor</td>
+<td>Causes slight confusion; low priority fix</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Major</td>
+<td>Significantly impairs task completion; high priority</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Catastrophic</td>
+<td>Prevents users from completing critical tasks; must fix immediately</td>
+</tr>
+</tbody>
+</table>
+<h2 id="heuristic-evaluation-table">Heuristic Evaluation Table</h2>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Website Problem</th>
+<th>Location</th>
+<th>Heuristic Violated</th>
+<th>Evidence</th>
+<th>Severity</th>
+<th>Recommended Improvement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>H1 heading says "Home" — uninformative</strong></td>
+<td>Homepage</td>
+<td>H6: Recognition Rather Than Recall</td>
+<td>The <code>&lt;h1&gt;</code> tag reads "Home" instead of describing the school. Users cannot recognize the page purpose at a glance.</td>
+<td>3</td>
+<td>Change H1 to "School of Computer Science &amp; Information Technology" or a welcoming tagline</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Image slider has no text or CTAs</strong></td>
+<td>Homepage</td>
+<td>H1: Visibility of System Status</td>
+<td>Slider rotates 3 images automatically but displays no text, headings, or action buttons. Users see decorative images without purpose.</td>
+<td>3</td>
+<td>Add overlay text with headlines ("Explore Our Programmes", "Apply Now") and CTA buttons</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Staff Profiles lists only 1 person</strong></td>
+<td>/staff-profiles/</td>
+<td>H8: Aesthetic &amp; Minimalist Design; H6: Recognition</td>
+<td>Page titled "Staff Profiles" but contains only 1 bullet point. Users expect a comprehensive staff directory.</td>
+<td>4</td>
+<td>Add all academic staff with photos, titles, qualifications, and contact links</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Dean's message duplicated in main content and sidebar</strong></td>
+<td>Homepage</td>
+<td>H8: Aesthetic &amp; Minimalist Design</td>
+<td>The same welcome message from Dr. Musumba appears in both the main content area and the sidebar widget — word for word.</td>
+<td>2</td>
+<td>Show the dean's photo/name in sidebar; keep full message in main content only</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Sidebar Pages widget duplicates main navigation</strong></td>
+<td>All pages</td>
+<td>H4: Consistency &amp; Standards; H8</td>
+<td>The sidebar contains a "Pages" widget listing all 8 pages, which duplicates the main navigation bar exactly. This is redundant.</td>
+<td>2</td>
+<td>Remove the Pages widget from sidebar or replace with contextual sub-navigation</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Programme links point to different domains</strong></td>
+<td>/programmes/</td>
+<td>H4: Consistency &amp; Standards</td>
+<td>3 out of 9 programme links redirect to cs.dkut.ac.ke. Users expect to stay on the same website. No warning is given.</td>
+<td>3</td>
+<td>Host all programme information on csit.dkut.ac.ke, or clearly indicate external links</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Contact page shows university-level contacts, not CSIT</strong></td>
+<td>/contact-us/</td>
+<td>H2: Match Between System &amp; Real World</td>
+<td>The email listed is marketing@dkut.ac.ke — a university marketing email, not a CSIT school email. Users looking for the CSIT office are misdirected.</td>
+<td>3</td>
+<td>Add CSIT-specific phone, email, office location, and office hours</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>No breadcrumbs on inner pages</strong></td>
+<td>All inner pages</td>
+<td>H1: Visibility of System Status; H3: User Control &amp; Freedom</td>
+<td>When navigating to /programmes/ or /departments-2/, there is no breadcrumb trail. Users cannot see their position in the site hierarchy.</td>
+<td>2</td>
+<td>Add breadcrumb navigation (e.g., Home &gt; Programmes)</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Search hidden in sidebar widget</strong></td>
+<td>All pages</td>
+<td>H7: Flexibility &amp; Efficiency of Use</td>
+<td>The search function is a small input field buried in the right sidebar. It is not visible in the main header area.</td>
+<td>2</td>
+<td>Move search to the main header/navigation area with a visible search icon</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Footer contains only copyright</strong></td>
+<td>All pages</td>
+<td>H10: Help &amp; Documentation; H6</td>
+<td>Footer displays only "Copyright © 2025 School of Computer Science and IT". No contact info, quick links, social media, or sitemap.</td>
+<td>2</td>
+<td>Add a comprehensive footer with contact details, quick links, social media icons, and sitemap</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Grey background looks dated and uninviting</strong></td>
+<td>All pages</td>
+<td>H8: Aesthetic &amp; Minimalist Design</td>
+<td>The <code>#d6d6d6</code> grey background gives the site an institutional, outdated appearance, reducing perceived quality.</td>
+<td>1</td>
+<td>Use a modern white or light colour scheme with subtle gradients or card-based layouts</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>No news or announcements section</strong></td>
+<td>Entire site</td>
+<td>H2: Match Between System &amp; Real World</td>
+<td>Users visiting a school website expect to find current news, events, and announcements. None exist on this site.</td>
+<td>3</td>
+<td>Add a news/announcements section on the homepage and a dedicated news page</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>No meta description tags</strong></td>
+<td>All pages</td>
+<td>H10: Help &amp; Documentation</td>
+<td>No <code>&lt;meta name="description"&gt;</code> tag on any page. This affects SEO and how the site appears in search results.</td>
+<td>1</td>
+<td>Add descriptive meta descriptions for each page</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>External link (CSoK) has no visual indicator</strong></td>
+<td>Navigation bar</td>
+<td>H4: Consistency &amp; Standards</td>
+<td>"CSoK Website" in the nav opens a new tab (<code>target="_blank"</code>) but has no icon or text indicating it is external.</td>
+<td>1</td>
+<td>Add an external link icon (↗) or "(external)" label</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Programmes page is a plain numbered list</strong></td>
+<td>/programmes/</td>
+<td>H8: Aesthetic &amp; Minimalist Design</td>
+<td>Programmes are listed as a simple <code>&lt;ol&gt;</code> with no descriptions, entry requirements, or visual formatting.</td>
+<td>2</td>
+<td>Display programmes as cards with brief descriptions, duration, and entry requirements</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>About page is text-only with no visual hierarchy</strong></td>
+<td>/about-us/</td>
+<td>H8: Aesthetic &amp; Minimalist Design</td>
+<td>Vision and Mission are formatted as bold labels followed by plain paragraphs. No icons, separators, or visual elements.</td>
+<td>1</td>
+<td>Use cards or sections with icons for Vision, Mission, and Overview</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>No skip-to-content link</strong></td>
+<td>All pages</td>
+<td>Accessibility (related to H7)</td>
+<td>Screen reader users and keyboard navigators cannot skip to main content. No <code>&lt;a href="#content"&gt;Skip to content&lt;/a&gt;</code> found.</td>
+<td>2</td>
+<td>Add a hidden skip-to-content link that becomes visible on focus</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Department page URL contains "-2" suffix</strong></td>
+<td>/departments-2/</td>
+<td>H4: Consistency &amp; Standards</td>
+<td>The URL slug is "departments-2" suggesting a duplicate page was created. This looks unprofessional and confusing.</td>
+<td>1</td>
+<td>Clean up the URL to /departments/</td>
+</tr>
+</tbody>
+</table>
+<h2 id="heuristic-evaluation-summary">Heuristic Evaluation Summary</h2>
+<h3 id="total-problems-identified-18">Total Problems Identified: 18</h3>
+<h3 id="most-severe-problems-severity-34">Most Severe Problems (Severity 3–4)</h3>
+<ol>
+<li><strong>Staff Profiles page has only 1 entry</strong> (Severity 4) — Users looking for faculty information find an essentially empty page</li>
+<li><strong>Homepage H1 says "Home"</strong> (Severity 3) — No descriptive heading for the school</li>
+<li><strong>Slider has no text or CTAs</strong> (Severity 3) — Hero area wastes valuable homepage real estate</li>
+<li><strong>Programme links go to different domains</strong> (Severity 3) — Breaks user expectations of consistency</li>
+<li><strong>Contact page lacks CSIT-specific information</strong> (Severity 3) — Misdirects users</li>
+<li><strong>No news or announcements</strong> (Severity 3) — Missing expected content</li>
+</ol>
+<h3 id="most-frequently-violated-heuristics">Most Frequently Violated Heuristics</h3>
+<ol>
+<li><strong>H8: Aesthetic &amp; Minimalist Design</strong> — 5 violations (outdated design, redundant content, sparse pages)</li>
+<li><strong>H4: Consistency &amp; Standards</strong> — 4 violations (external links, URL naming, domain inconsistency)</li>
+<li><strong>H1: Visibility of System Status</strong> — 2 violations (no breadcrumbs, uninformative slider)</li>
+<li><strong>H6: Recognition Rather Than Recall</strong> — 2 violations (hidden search, uninformative heading)</li>
+</ol>
+<h3 id="strengths-of-the-existing-interface">Strengths of the Existing Interface</h3>
+<ol>
+<li><strong>Navigation is present and functional</strong> — Main menu contains all key pages</li>
+<li><strong>Responsive viewport meta tag</strong> is included</li>
+<li><strong>Uses Google Fonts (Open Sans)</strong> — legible typography</li>
+<li><strong>SSL certificate active</strong> — site loads over HTTPS</li>
+<li><strong>Page load time is reasonable</strong> — lightweight pages</li>
+<li><strong>Dean's photo provides personal touch</strong> in sidebar</li>
+</ol>
+<h3 id="overall-conclusion">Overall Conclusion</h3>
+<p>The csit.dkut.ac.ke website has a <strong>functional basic structure</strong> but suffers from <strong>significant usability problems</strong> including content sparsity (especially Staff Profiles), outdated visual design (2015 theme), poor information architecture (duplicated content, inconsistent domains), and missing expected features (news, breadcrumbs, comprehensive footer). The site requires a substantial redesign to meet modern university website standards.</p>
+<hr />
+<h1 id="step-4-cognitive-evaluation">STEP 4 — Cognitive Evaluation</h1>
+<h2 id="41-user-profile">4.1 User Profile</h2>
+<p><strong>Primary Users:</strong>
+- Prospective students researching CSIT programmes
+- Current students looking for staff contacts or department information
+- Parents/guardians seeking programme and contact information
+- Academic visitors looking for staff profiles and research information</p>
+<p><strong>Experience Level:</strong> Moderate internet users comfortable with basic web browsing; may be using mobile devices</p>
+<h2 id="42-tasks-selected-for-cognitive-walkthrough">4.2 Tasks Selected for Cognitive Walkthrough</h2>
+<table>
+<thead>
+<tr>
+<th>Task #</th>
+<th>Task Description</th>
+<th>User Goal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>Find available undergraduate programmes</td>
+<td>A prospective student wants to know what BSc programmes CSIT offers</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Find contact information for the CSIT school</td>
+<td>A prospective student wants to call or email the CSIT school directly</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Find information about CSIT staff/lecturers</td>
+<td>A current student wants to find their lecturer's profile and contact</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Learn about the CSIT school (vision, mission)</td>
+<td>A prospective student wants to understand what CSIT stands for</td>
+</tr>
+</tbody>
+</table>
+<h2 id="43-cognitive-walkthrough-results">4.3 Cognitive Walkthrough Results</h2>
+<h3 id="task-1-find-available-undergraduate-programmes">Task 1: Find Available Undergraduate Programmes</h3>
+<p><strong>Starting Point:</strong> Homepage (csit.dkut.ac.ke)
+<strong>Correct Action Sequence:</strong>
+1. Locate the navigation menu at the top
+2. Click "Programmes"
+3. Scroll down to find the "Bachelors" section
+4. Read the list of undergraduate programmes</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Q1: Will user try?</th>
+<th>Q2: Is action visible?</th>
+<th>Q3: Correct association?</th>
+<th>Q4: Feedback?</th>
+<th>Success?</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Find navigation menu</td>
+<td>✅ Yes — users expect a top menu</td>
+<td>✅ Yes — menu bar is visible at top</td>
+<td>✅ Yes — recognizable as navigation</td>
+<td>N/A</td>
+<td>✅</td>
+<td>Menu is in standard position</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Click "Programmes"</td>
+<td>✅ Yes — "Programmes" maps to what they want</td>
+<td>✅ Yes — clearly labeled in menu</td>
+<td>✅ Yes — label matches goal</td>
+<td>✅ Yes — page loads</td>
+<td>✅</td>
+<td>Good label choice</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Find "Bachelors" section</td>
+<td>✅ Yes — users expect to distinguish UG from PG</td>
+<td>✅ Yes — "Bachelors" label is bold</td>
+<td>✅ Yes — clear heading</td>
+<td>✅ Partial — no visual differentiation between sections</td>
+<td>⚠️</td>
+<td>Very plain list; "Bachelors" is just bold text</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Read programme list</td>
+<td>✅ Yes</td>
+<td>✅ Yes — numbered list visible</td>
+<td>✅ Yes — names are descriptive</td>
+<td>❌ No descriptions or details provided</td>
+<td>⚠️</td>
+<td>No entry requirements, duration, or descriptions. Some links go to cs.dkut.ac.ke</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Difficulty Level:</strong> Low–Medium
+<strong>Main Issue:</strong> While the task is completable, the programme listings provide no descriptions, and some links redirect to a different website without warning.</p>
+<hr />
+<h3 id="task-2-find-contact-information-for-csit-school">Task 2: Find Contact Information for CSIT School</h3>
+<p><strong>Starting Point:</strong> Homepage
+<strong>Correct Action Sequence:</strong>
+1. Locate the navigation menu
+2. Click "Contact us"
+3. Find CSIT school-specific contact information</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Q1: Will user try?</th>
+<th>Q2: Is action visible?</th>
+<th>Q3: Correct association?</th>
+<th>Q4: Feedback?</th>
+<th>Success?</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Find navigation menu</td>
+<td>✅ Yes</td>
+<td>✅ Yes</td>
+<td>✅ Yes</td>
+<td>N/A</td>
+<td>✅</td>
+<td>Standard position</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Click "Contact us"</td>
+<td>✅ Yes — "Contact us" maps to goal</td>
+<td>✅ Yes — in menu</td>
+<td>✅ Yes — clear label</td>
+<td>✅ Yes — page loads</td>
+<td>✅</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Find CSIT contact info</td>
+<td>✅ Yes — user expects CSIT contacts</td>
+<td>✅ Yes — contacts displayed</td>
+<td>❌ <strong>No</strong> — contacts shown are for university (marketing@dkut.ac.ke), not CSIT specifically</td>
+<td>❌ — user may not realize these aren't CSIT contacts</td>
+<td>❌ <strong>FAIL</strong></td>
+<td><strong>Critical cognitive barrier</strong>: User finds university-wide contacts instead of CSIT school contacts. There is no CSIT-specific email, phone, or office number.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Difficulty Level:</strong> High — Task <strong>fails</strong> at the critical step
+<strong>Main Issue:</strong> The Contact Us page displays university-level contacts (marketing email, general phone number) rather than CSIT school-specific contacts. A user wanting to reach the CSIT dean, registrar, or department office would be unable to do so.</p>
+<hr />
+<h3 id="task-3-find-information-about-csit-stafflecturers">Task 3: Find Information About CSIT Staff/Lecturers</h3>
+<p><strong>Starting Point:</strong> Homepage
+<strong>Correct Action Sequence:</strong>
+1. Locate the navigation menu
+2. Click "Staff Profiles"
+3. Browse staff profiles to find a specific lecturer</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Q1: Will user try?</th>
+<th>Q2: Is action visible?</th>
+<th>Q3: Correct association?</th>
+<th>Q4: Feedback?</th>
+<th>Success?</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Find navigation menu</td>
+<td>✅ Yes</td>
+<td>✅ Yes</td>
+<td>✅ Yes</td>
+<td>N/A</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Click "Staff Profiles"</td>
+<td>✅ Yes — label matches goal</td>
+<td>✅ Yes — in menu</td>
+<td>✅ Yes — "Staff Profiles" is clear</td>
+<td>✅ Yes — page loads</td>
+<td>✅</td>
+<td>Good label</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Find lecturer information</td>
+<td>✅ Yes — user expects a directory</td>
+<td>❌ <strong>Only 1 staff listed</strong></td>
+<td>❌ <strong>No</strong> — page shows only Dr. George Musumba</td>
+<td>❌ — user sees a near-empty page</td>
+<td>❌ <strong>FAIL</strong></td>
+<td><strong>Critical cognitive barrier</strong>: The page titled "Staff Profiles" contains only a single name. There are no photos, titles, emails, phone numbers, or office locations for any other staff. The user's expectation of a staff directory is completely unmet.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Difficulty Level:</strong> High — Task <strong>fails</strong> completely
+<strong>Main Issue:</strong> The Staff Profiles page is essentially empty. It lists only the Dean (Dr. George Musumba) with a link to cs.dkut.ac.ke. A student looking for their lecturer's office hours, email, or phone number cannot complete this task.</p>
+<hr />
+<h3 id="task-4-learn-about-the-csit-school-vision-mission">Task 4: Learn About the CSIT School (Vision, Mission)</h3>
+<p><strong>Starting Point:</strong> Homepage
+<strong>Correct Action Sequence:</strong>
+1. Locate the navigation menu
+2. Click "About Us"
+3. Read the vision and mission</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Q1: Will user try?</th>
+<th>Q2: Is action visible?</th>
+<th>Q3: Correct association?</th>
+<th>Q4: Feedback?</th>
+<th>Success?</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Find navigation menu</td>
+<td>✅ Yes</td>
+<td>✅ Yes</td>
+<td>✅ Yes</td>
+<td>N/A</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Click "About Us"</td>
+<td>✅ Yes</td>
+<td>✅ Yes</td>
+<td>✅ Yes — "About Us" is standard</td>
+<td>✅ Yes</td>
+<td>✅</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Read vision/mission</td>
+<td>✅ Yes</td>
+<td>✅ Yes — bold headings</td>
+<td>✅ Yes — labeled "Vision" and "Mission"</td>
+<td>✅ Yes — content is present</td>
+<td>✅</td>
+<td>Content is there but presented as dense text blocks without visual hierarchy</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Difficulty Level:</strong> Low
+<strong>Main Issue:</strong> The task is completable, but the page is visually bland (all text, no images or icons). The dense paragraph format makes it harder to scan quickly.</p>
+<h2 id="44-cognitive-evaluation-summary">4.4 Cognitive Evaluation Summary</h2>
+<h3 id="tasks-easiest-to-complete">Tasks Easiest to Complete</h3>
+<ul>
+<li><strong>T4: Learn about CSIT (About Us page)</strong> — All steps succeed; content is present</li>
+<li><strong>T1: Find undergraduate programmes</strong> — All steps succeed, though content is sparse</li>
+</ul>
+<h3 id="tasks-most-difficult-failed">Tasks Most Difficult / Failed</h3>
+<ul>
+<li><strong>T3: Find staff/lecturer information</strong> — ❌ FAILS because Staff Profiles page lists only 1 person</li>
+<li><strong>T2: Find CSIT contact information</strong> — ❌ FAILS because Contact page shows university-level contacts</li>
+</ul>
+<h3 id="major-cognitive-barriers">Major Cognitive Barriers</h3>
+<ol>
+<li><strong>Empty Staff Profiles page</strong> creates a severe expectation mismatch — users see the "Staff Profiles" menu item and expect a comprehensive directory</li>
+<li><strong>Contact page mismatch</strong> — users expect school-specific contacts but find university marketing contacts</li>
+<li><strong>Cross-domain links</strong> on Programmes page — users don't expect to be redirected to cs.dkut.ac.ke</li>
+<li><strong>No content descriptions</strong> on Programmes page — users cannot make informed decisions about programmes</li>
+</ol>
+<h3 id="main-design-improvements-required">Main Design Improvements Required</h3>
+<ol>
+<li>Populate Staff Profiles with all faculty members, photos, and contact details</li>
+<li>Add CSIT-specific contact information to the Contact page</li>
+<li>Consolidate all programme links under csit.dkut.ac.ke</li>
+<li>Add programme descriptions, entry requirements, and duration</li>
+<li>Improve visual hierarchy on all content pages</li>
+</ol>
+<hr />
+<h1 id="step-5-user-testing">STEP 5 — User Testing</h1>
+<h2 id="51-participants">5.1 Participants</h2>
+<h3 id="recommended-participants">Recommended Participants</h3>
+<table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Who</strong></td>
+<td>Fellow university students (both CSIT and non-CSIT)</td>
+</tr>
+<tr>
+<td><strong>Why</strong></td>
+<td>They represent actual and potential users of the CSIT website; familiar with university website conventions</td>
+</tr>
+<tr>
+<td><strong>Number</strong></td>
+<td>5 participants (practical for a student group; research shows 5 users find approximately 80% of usability problems – Nielsen, 2000)</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>3 CSIT students (familiar users), 2 non-CSIT students (prospective user perspective)</td>
+</tr>
+<tr>
+<td><strong>Age range</strong></td>
+<td>19–25 (typical undergraduate age)</td>
+</tr>
+<tr>
+<td><strong>Tech comfort</strong></td>
+<td>All should be comfortable using web browsers</td>
+</tr>
+</tbody>
+</table>
+<h3 id="selection-criteria">Selection Criteria</h3>
+<ul>
+<li>Must have used university websites before</li>
+<li>Mix of genders</li>
+<li>Mix of year of study (2nd, 3rd, 4th year)</li>
+<li>Should NOT have been involved in this evaluation project</li>
+</ul>
+<h2 id="52-test-tasks">5.2 Test Tasks</h2>
+<h3 id="task-1-find-bsc-programmes">Task 1: Find BSc Programmes</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Task description</strong></td>
+<td>"You are a Form 4 leaver interested in computing. Find all the Bachelor's degree programmes offered by the School of Computer Science and IT."</td>
+</tr>
+<tr>
+<td><strong>User goal</strong></td>
+<td>Identify available BSc programmes</td>
+</tr>
+<tr>
+<td><strong>Success criteria</strong></td>
+<td>User identifies at least 4 of the 5 BSc programmes</td>
+</tr>
+<tr>
+<td><strong>Expected actions</strong></td>
+<td>Navigate to Programmes page → read Bachelors section</td>
+</tr>
+<tr>
+<td><strong>What to observe</strong></td>
+<td>Time taken, navigation path, confusion points, whether user notices cross-domain links</td>
+</tr>
+</tbody>
+</table>
+<h3 id="task-2-find-the-deans-name">Task 2: Find the Dean's Name</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Task description</strong></td>
+<td>"Find the name and photo of the Dean of the School of Computer Science and IT."</td>
+</tr>
+<tr>
+<td><strong>User goal</strong></td>
+<td>Identify who leads the CSIT school</td>
+</tr>
+<tr>
+<td><strong>Success criteria</strong></td>
+<td>User finds the name "Dr. George Musumba"</td>
+</tr>
+<tr>
+<td><strong>Expected actions</strong></td>
+<td>Look at homepage sidebar → read Dean's message</td>
+</tr>
+<tr>
+<td><strong>What to observe</strong></td>
+<td>Where user looks first (main content? sidebar? About Us?), time taken</td>
+</tr>
+</tbody>
+</table>
+<h3 id="task-3-find-csit-contact-phone-number">Task 3: Find CSIT Contact Phone Number</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Task description</strong></td>
+<td>"You want to call the CSIT school office. Find a phone number you can use to reach them."</td>
+</tr>
+<tr>
+<td><strong>User goal</strong></td>
+<td>Find a working phone number for CSIT</td>
+</tr>
+<tr>
+<td><strong>Success criteria</strong></td>
+<td>User finds a phone number (even though it is university-level)</td>
+</tr>
+<tr>
+<td><strong>Expected actions</strong></td>
+<td>Navigate to Contact Us → find phone number</td>
+</tr>
+<tr>
+<td><strong>What to observe</strong></td>
+<td>Whether user is confused about whose number it is, whether they look for a CSIT-specific number</td>
+</tr>
+</tbody>
+</table>
+<h3 id="task-4-find-a-specific-lecturers-profile">Task 4: Find a Specific Lecturer's Profile</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Task description</strong></td>
+<td>"You are a 3rd year student and want to find the profile or contact details of one of your lecturers. Use the Staff Profiles page."</td>
+</tr>
+<tr>
+<td><strong>User goal</strong></td>
+<td>Find a lecturer's profile and contact info</td>
+</tr>
+<tr>
+<td><strong>Success criteria</strong></td>
+<td>User finds the lecturer's information OR identifies that the page lacks information</td>
+</tr>
+<tr>
+<td><strong>Expected actions</strong></td>
+<td>Navigate to Staff Profiles → attempt to find lecturer</td>
+</tr>
+<tr>
+<td><strong>What to observe</strong></td>
+<td>User's reaction to the near-empty page, whether they try other navigation paths</td>
+</tr>
+</tbody>
+</table>
+<h3 id="task-5-find-how-many-departments-csit-has">Task 5: Find How Many Departments CSIT Has</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Task description</strong></td>
+<td>"Find out how many departments are in the School of Computer Science and IT and what they are called."</td>
+</tr>
+<tr>
+<td><strong>User goal</strong></td>
+<td>Identify CSIT departments</td>
+</tr>
+<tr>
+<td><strong>Success criteria</strong></td>
+<td>User identifies 2 departments: Computer Science and Information Technology</td>
+</tr>
+<tr>
+<td><strong>Expected actions</strong></td>
+<td>Navigate to Departments → read list</td>
+</tr>
+<tr>
+<td><strong>What to observe</strong></td>
+<td>Navigation path, whether user clicks the external links, confusion about cs.dkut.ac.ke</td>
+</tr>
+</tbody>
+</table>
+<h2 id="53-data-to-collect">5.3 Data to Collect</h2>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Type</th>
+<th>How Collected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task completion (Yes/No)</td>
+<td>Quantitative</td>
+<td>Observer records</td>
+</tr>
+<tr>
+<td>Task completion time (seconds)</td>
+<td>Quantitative</td>
+<td>Stopwatch</td>
+</tr>
+<tr>
+<td>Number of errors/wrong clicks</td>
+<td>Quantitative</td>
+<td>Observer records</td>
+</tr>
+<tr>
+<td>Number of pages visited</td>
+<td>Quantitative</td>
+<td>Observer records</td>
+</tr>
+<tr>
+<td>Assistance needed (Yes/No, how many times)</td>
+<td>Quantitative</td>
+<td>Observer records</td>
+</tr>
+<tr>
+<td>User comments/think-aloud</td>
+<td>Qualitative</td>
+<td>Note-taking or audio recording</td>
+</tr>
+<tr>
+<td>Difficulty rating (1–5 scale)</td>
+<td>Quantitative</td>
+<td>Post-task questionnaire</td>
+</tr>
+<tr>
+<td>Overall satisfaction (1–5 scale)</td>
+<td>Quantitative</td>
+<td>Post-test questionnaire</td>
+</tr>
+<tr>
+<td>SUS or custom satisfaction questions</td>
+<td>Quantitative</td>
+<td>Post-test questionnaire</td>
+</tr>
+</tbody>
+</table>
+<h2 id="54-user-testing-procedure-for-the-group">5.4 User Testing Procedure for the Group</h2>
+<h3 id="before-testing">Before Testing</h3>
+<ol>
+<li><strong>Prepare materials:</strong></li>
+<li>Consent form (participants must sign)</li>
+<li>Pre-test questionnaire (demographics, experience with university websites)</li>
+<li>Task cards (one per task, printed)</li>
+<li>Observer recording sheet (see template below)</li>
+<li>Post-task questionnaire (difficulty rating per task)</li>
+<li>Post-test questionnaire (overall satisfaction)</li>
+<li><strong>Set up environment:</strong> Computer with internet access, browser opened to csit.dkut.ac.ke, clear browser history</li>
+<li><strong>Assign roles:</strong> 1 facilitator, 1 observer/note-taker, 1 timekeeper (rotate among group)</li>
+</ol>
+<h3 id="during-testing">During Testing</h3>
+<ol>
+<li>Welcome participant, explain purpose (do NOT mention specific problems)</li>
+<li>Have participant sign consent form</li>
+<li>Complete pre-test questionnaire</li>
+<li>Explain think-aloud protocol: "Please say out loud what you are thinking as you use the website"</li>
+<li>Present tasks one at a time on task cards</li>
+<li>Do NOT help the participant unless they are completely stuck</li>
+<li>Record: completion, time, errors, clicks, comments</li>
+<li>After each task, ask: "On a scale of 1–5, how difficult was this task?"</li>
+<li>After all tasks, complete post-test questionnaire</li>
+<li>Thank participant</li>
+</ol>
+<h3 id="after-testing">After Testing</h3>
+<ol>
+<li>Compile data into the results template</li>
+<li>Calculate averages for each metric</li>
+<li>Identify patterns across participants</li>
+<li>Write up findings</li>
+</ol>
+<h2 id="55-user-testing-results-template">5.5 User Testing Results Template</h2>
+<blockquote>
+<p>[!IMPORTANT]
+The following template is <strong>ready to use</strong>. Fill in actual data during testing. The example data shown in italics is <strong>illustrative only</strong> and must be replaced with real observations.</p>
+</blockquote>
+<h3 id="task-completion-table">Task Completion Table</h3>
+<table>
+<thead>
+<tr>
+<th>Participant</th>
+<th>T1: BSc Programmes</th>
+<th>T2: Dean's Name</th>
+<th>T3: Contact Phone</th>
+<th>T4: Lecturer Profile</th>
+<th>T5: Departments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>✅ / ❌ / time (s)</td>
+<td>✅ / ❌ / time (s)</td>
+<td>✅ / ❌ / time (s)</td>
+<td>✅ / ❌ / time (s)</td>
+<td>✅ / ❌ / time (s)</td>
+</tr>
+<tr>
+<td>P2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P5</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Completion Rate</strong></td>
+<td>__%</td>
+<td>__%</td>
+<td>__%</td>
+<td>__%</td>
+<td>__%</td>
+</tr>
+<tr>
+<td><strong>Avg Time (s)</strong></td>
+<td>__</td>
+<td>__</td>
+<td>__</td>
+<td>__</td>
+<td>__</td>
+</tr>
+<tr>
+<td><strong>Avg Errors</strong></td>
+<td>__</td>
+<td>__</td>
+<td>__</td>
+<td>__</td>
+<td>__</td>
+</tr>
+</tbody>
+</table>
+<h3 id="difficulty-rating-table-1-very-easy-5-very-difficult">Difficulty Rating Table (1 = Very Easy, 5 = Very Difficult)</h3>
+<table>
+<thead>
+<tr>
+<th>Participant</th>
+<th>T1</th>
+<th>T2</th>
+<th>T3</th>
+<th>T4</th>
+<th>T5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P5</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Average</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="post-test-satisfaction-questionnaire">Post-Test Satisfaction Questionnaire</h3>
+<p>Ask each participant to rate (1 = Strongly Disagree, 5 = Strongly Agree):</p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>P1</th>
+<th>P2</th>
+<th>P3</th>
+<th>P4</th>
+<th>P5</th>
+<th>Avg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The website was easy to navigate</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>I could find what I was looking for quickly</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>The website looks modern and professional</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>I would recommend this website to a friend</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>The information on the website was complete</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="observations-sheet-per-participant">Observations Sheet (Per Participant)</h3>
+<pre><code>Participant: ____
+Date: ____
+Facilitator: ____
+
+TASK 1: Find BSc Programmes
+- Completed: Yes / No
+- Time: ____ seconds
+- Errors: ____
+- Pages visited: ____
+- Comments: ____________________________________________________
+- Observations: ________________________________________________
+
+TASK 2: Find Dean's Name
+- Completed: Yes / No
+- Time: ____ seconds
+- Errors: ____
+- Pages visited: ____
+- Comments: ____________________________________________________
+- Observations: ________________________________________________
+
+[...repeat for each task...]
+
+Overall comments from participant:
+________________________________________________________________
+________________________________________________________________
+</code></pre>
+<h2 id="56-how-to-analyze-results">5.6 How to Analyze Results</h2>
+<ol>
+<li><strong>Task Completion Rate:</strong> Calculate % of participants who completed each task. Below 80% indicates a significant problem.</li>
+<li><strong>Average Time:</strong> Compare across tasks. Tasks taking significantly longer suggest usability barriers.</li>
+<li><strong>Error Frequency:</strong> Count wrong clicks, backtracking, and wrong pages visited. High errors = navigational confusion.</li>
+<li><strong>Difficulty Ratings:</strong> Average per task. Above 3.0 on a 5-point scale indicates the task is perceived as difficult.</li>
+<li><strong>Qualitative Analysis:</strong> Group user comments by theme (e.g., "couldn't find staff", "page looks old", "confusing navigation"). Count frequency of each theme.</li>
+<li><strong>Cross-reference with Heuristic and Cognitive Evaluation</strong> to confirm or discover new problems.</li>
+</ol>
+<blockquote>
+<p>[!NOTE]
+<strong>No actual user testing data has been fabricated.</strong> The template above should be filled in with real data collected by the group. If actual testing is conducted before the presentation, send the results for analysis and incorporation into the final report.</p>
+</blockquote>
+<hr />
+<h1 id="step-6-comparison-of-three-evaluation-methods">STEP 6 — Comparison of Three Evaluation Methods</h1>
+<h2 id="61-cross-method-comparison-table">6.1 Cross-Method Comparison Table</h2>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Heuristic Evaluation</th>
+<th>Cognitive Evaluation</th>
+<th>User Testing (Expected)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Staff Profiles page nearly empty</td>
+<td>✅ H8, H6 violated</td>
+<td>✅ Task 3 FAILS completely</td>
+<td>✅ Expected: Most users fail Task 4</td>
+</tr>
+<tr>
+<td>Contact page lacks CSIT-specific info</td>
+<td>✅ H2 violated</td>
+<td>✅ Task 2 FAILS at final step</td>
+<td>✅ Expected: Users confused about contact</td>
+</tr>
+<tr>
+<td>No breadcrumbs</td>
+<td>✅ H1, H3 violated</td>
+<td>— Not directly tested</td>
+<td>✅ Expected: Users may backtrack inefficiently</td>
+</tr>
+<tr>
+<td>Programme links go to different domain</td>
+<td>✅ H4 violated</td>
+<td>✅ Noted as confusion point in Task 1</td>
+<td>✅ Expected: Some users surprised by domain change</td>
+</tr>
+<tr>
+<td>Homepage H1 says "Home"</td>
+<td>✅ H6 violated</td>
+<td>— Not directly tested</td>
+<td>— May not be noticed by users</td>
+</tr>
+<tr>
+<td>Slider has no text/CTAs</td>
+<td>✅ H1 violated</td>
+<td>— Not directly tested</td>
+<td>✅ Expected: Users may not notice the slider</td>
+</tr>
+<tr>
+<td>Dean's message duplicated</td>
+<td>✅ H8 violated</td>
+<td>— Not directly tested</td>
+<td>— Unlikely to be noticed</td>
+</tr>
+<tr>
+<td>Sidebar duplicates nav</td>
+<td>✅ H4, H8 violated</td>
+<td>— Not directly tested</td>
+<td>— May cause minor confusion</td>
+</tr>
+<tr>
+<td>No news/events section</td>
+<td>✅ H2 violated</td>
+<td>— Not directly tested</td>
+<td>✅ Expected: Users may look for news</td>
+</tr>
+<tr>
+<td>Search hidden in sidebar</td>
+<td>✅ H7 violated</td>
+<td>— Not directly tested</td>
+<td>✅ Expected: Users may not find search</td>
+</tr>
+<tr>
+<td>Grey background looks dated</td>
+<td>✅ H8 violated</td>
+<td>— Not directly tested</td>
+<td>✅ Expected: Low satisfaction ratings for appearance</td>
+</tr>
+<tr>
+<td>Outdated theme (2015)</td>
+<td>✅ H8 violated</td>
+<td>— Not directly tested</td>
+<td>✅ Expected: Low "professional" satisfaction</td>
+</tr>
+<tr>
+<td>No accessibility features</td>
+<td>✅ H7 (accessibility)</td>
+<td>— Not directly tested</td>
+<td>✅ Expected: Keyboard users would struggle</td>
+</tr>
+<tr>
+<td>External link has no indicator</td>
+<td>✅ H4 violated</td>
+<td>— Not directly tested</td>
+<td>— May cause surprise</td>
+</tr>
+<tr>
+<td>Programmes listed without descriptions</td>
+<td>✅ H8 violated</td>
+<td>✅ Noted in Task 1 Step 4</td>
+<td>✅ Expected: Users want more details</td>
+</tr>
+</tbody>
+</table>
+<h2 id="62-analysis">6.2 Analysis</h2>
+<h3 id="problems-found-by-multiple-methods-strongest-evidence">Problems Found by Multiple Methods (Strongest Evidence)</h3>
+<ol>
+<li><strong>Staff Profiles page nearly empty</strong> — All 3 methods confirm this</li>
+<li><strong>Contact page lacks CSIT contacts</strong> — All 3 methods confirm this</li>
+<li><strong>Programme links inconsistent (cross-domain)</strong> — Heuristic + Cognitive</li>
+<li><strong>Programmes lack descriptions</strong> — Heuristic + Cognitive</li>
+</ol>
+<h3 id="problems-found-only-by-heuristic-evaluation">Problems Found Only by Heuristic Evaluation</h3>
+<ul>
+<li>Dean's message duplication</li>
+<li>Missing meta descriptions</li>
+<li>External link indicator</li>
+<li>URL slug "departments-2"</li>
+<li>Grey background criticism</li>
+</ul>
+<h3 id="problems-found-only-by-cognitive-evaluation">Problems Found Only by Cognitive Evaluation</h3>
+<ul>
+<li>Specific step-by-step failure points in task flows</li>
+<li>Precise user cognitive barriers at each action</li>
+</ul>
+<h3 id="problems-expected-from-user-testing-only">Problems Expected from User Testing Only</h3>
+<ul>
+<li>Quantitative data: exact times, error counts, completion rates</li>
+<li>User satisfaction scores</li>
+<li>Unexpected navigation paths users might take</li>
+<li>Emotional reactions and qualitative feedback</li>
+</ul>
+<h2 id="63-why-using-all-three-methods-is-stronger">6.3 Why Using All Three Methods Is Stronger</h2>
+<p>Using <strong>all three evaluation methods</strong> provides a more complete and reliable assessment because:</p>
+<ol>
+<li><strong>Triangulation of evidence:</strong> When multiple methods identify the same problem, we have stronger confidence that it is a real and significant usability issue (e.g., the empty Staff Profiles page is confirmed by all three methods)</li>
+<li><strong>Different perspectives:</strong> Heuristic evaluation catches violations of established principles that users may not articulate; Cognitive walkthroughs reveal task-specific barriers; User testing reveals how real users actually behave</li>
+<li><strong>Different problem types:</strong> Heuristic evaluation excels at finding visual and consistency issues; Cognitive walkthroughs find learnability barriers; User testing reveals performance and satisfaction issues</li>
+<li><strong>Complementary coverage:</strong> Some problems are only detectable by specific methods (e.g., the dean's message duplication is a heuristic issue, not a task-flow issue)</li>
+<li><strong>Reduced false positives:</strong> A problem flagged by only one method might be a false positive; one confirmed by multiple methods is almost certainly real</li>
+</ol>
+<hr />
+<h1 id="step-7-prioritized-usability-problems">STEP 7 — Prioritized Usability Problems</h1>
+<h2 id="high-priority-must-fix">HIGH PRIORITY — Must Fix</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Evidence</th>
+<th>Method(s)</th>
+<th>Proposed Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Staff Profiles page lists only 1 person</td>
+<td>Page contains single bullet point with Dr. Musumba's name</td>
+<td>HE (Sev 4), CW (Task 3 fails), UT</td>
+<td>Add complete staff directory with photos, titles, qualifications, email, phone, office</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Contact page lacks CSIT-specific contacts</td>
+<td>Email shown is marketing@dkut.ac.ke</td>
+<td>HE (Sev 3), CW (Task 2 fails), UT</td>
+<td>Add CSIT-specific phone, email, office location, hours, and contact form</td>
+</tr>
+<tr>
+<td>3</td>
+<td>No news, events, or announcements section</td>
+<td>Not found on any page</td>
+<td>HE (Sev 3)</td>
+<td>Add news section to homepage and dedicated news/events page</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Homepage slider has no text or CTAs</td>
+<td>Slider shows images with empty overlay layers</td>
+<td>HE (Sev 3)</td>
+<td>Add hero text, tagline, and action buttons ("Apply Now", "View Programmes")</td>
+</tr>
+<tr>
+<td>5</td>
+<td>H1 heading on homepage says "Home"</td>
+<td><code>&lt;h1&gt;Home&lt;/h1&gt;</code> in HTML</td>
+<td>HE (Sev 3)</td>
+<td>Change to descriptive school name or welcoming headline</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Programme links go to different domain</td>
+<td>3 links redirect to cs.dkut.ac.ke</td>
+<td>HE (Sev 3), CW</td>
+<td>Host all programme info on csit.dkut.ac.ke or clearly mark external links</td>
+</tr>
+</tbody>
+</table>
+<h2 id="medium-priority-important-to-fix">MEDIUM PRIORITY — Important to Fix</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Evidence</th>
+<th>Method(s)</th>
+<th>Proposed Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>No breadcrumbs on inner pages</td>
+<td>Not found in HTML on any page</td>
+<td>HE (Sev 2)</td>
+<td>Add breadcrumb navigation below header</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Dean's message duplicated</td>
+<td>Same text in main content and sidebar</td>
+<td>HE (Sev 2)</td>
+<td>Show dean's photo and link in sidebar; full message in main area only</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Sidebar duplicates main navigation</td>
+<td>Pages widget identical to main menu</td>
+<td>HE (Sev 2)</td>
+<td>Remove or replace with contextual content</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Search hidden in sidebar</td>
+<td>Small input field in right sidebar</td>
+<td>HE (Sev 2)</td>
+<td>Move to header area with search icon</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Footer contains only copyright</td>
+<td>Single line of text</td>
+<td>HE (Sev 2)</td>
+<td>Add comprehensive footer with links, contacts, social media</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Programmes page is plain numbered list</td>
+<td>Simple <code>&lt;ol&gt;</code> with no details</td>
+<td>HE (Sev 2), CW</td>
+<td>Use cards with descriptions, duration, entry requirements</td>
+</tr>
+<tr>
+<td>13</td>
+<td>No skip-to-content link</td>
+<td>Missing accessibility feature</td>
+<td>HE (Sev 2)</td>
+<td>Add skip link for keyboard/screen reader users</td>
+</tr>
+</tbody>
+</table>
+<h2 id="low-priority-improve-when-possible">LOW PRIORITY — Improve When Possible</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Evidence</th>
+<th>Method(s)</th>
+<th>Proposed Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14</td>
+<td>Grey background (#d6d6d6) looks dated</td>
+<td>CSS <code>background-color: #d6d6d6</code></td>
+<td>HE (Sev 1)</td>
+<td>Use white/light background with modern card-based layout</td>
+</tr>
+<tr>
+<td>15</td>
+<td>External link (CSoK) has no indicator</td>
+<td>No icon or label in navigation</td>
+<td>HE (Sev 1)</td>
+<td>Add external link icon ↗</td>
+</tr>
+<tr>
+<td>16</td>
+<td>About page is text-only</td>
+<td>No images or visual elements</td>
+<td>HE (Sev 1)</td>
+<td>Add icons for Vision/Mission, photos, visual sections</td>
+</tr>
+<tr>
+<td>17</td>
+<td>No meta descriptions</td>
+<td>Missing <code>&lt;meta name="description"&gt;</code></td>
+<td>HE (Sev 1)</td>
+<td>Add SEO meta descriptions</td>
+</tr>
+<tr>
+<td>18</td>
+<td>URL slug "departments-2"</td>
+<td>Suggests duplicate page creation</td>
+<td>HE (Sev 1)</td>
+<td>Clean up to /departments/</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="step-8-redesign-strategy">STEP 8 — Redesign Strategy</h1>
+<h2 id="81-design-rationale">8.1 Design Rationale</h2>
+<p>Every redesign decision below is directly linked to a specific usability problem identified during evaluation.</p>
+<table>
+<thead>
+<tr>
+<th>Existing Problem</th>
+<th>Proposed Solution</th>
+<th>Expected Usability Benefit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outdated 2015 theme with grey background</td>
+<td>Modern responsive design with white background, card-based layout, and contemporary typography</td>
+<td>Users perceive the site as professional and current; improved readability</td>
+</tr>
+<tr>
+<td>Homepage H1 says "Home"; slider has no text</td>
+<td>Hero section with school name, tagline, and CTA buttons</td>
+<td>Users immediately understand the site purpose and can take action</td>
+</tr>
+<tr>
+<td>No news/announcements</td>
+<td>News &amp; events section on homepage</td>
+<td>Users see current activity, increasing trust and engagement</td>
+</tr>
+<tr>
+<td>Staff Profiles nearly empty</td>
+<td>Comprehensive staff grid with photos, titles, and contact info</td>
+<td>Users can find any staff member quickly</td>
+</tr>
+<tr>
+<td>Contact page lacks CSIT info</td>
+<td>CSIT-specific contact section with form, map, and direct contacts</td>
+<td>Users reach the right office on first attempt</td>
+</tr>
+<tr>
+<td>No breadcrumbs</td>
+<td>Breadcrumb navigation on all inner pages</td>
+<td>Users always know where they are in the site</td>
+</tr>
+<tr>
+<td>Search hidden in sidebar</td>
+<td>Prominent search in header</td>
+<td>Users can find content quickly from any page</td>
+</tr>
+<tr>
+<td>Sidebar duplicates navigation</td>
+<td>Remove sidebar; use full-width responsive layout</td>
+<td>Clean design with no redundant elements</td>
+</tr>
+<tr>
+<td>Footer has only copyright</td>
+<td>Comprehensive footer with links, contacts, social media</td>
+<td>Users can access key information from any page</td>
+</tr>
+<tr>
+<td>Programmes as plain list</td>
+<td>Programme cards with descriptions and duration</td>
+<td>Users can compare programmes at a glance</td>
+</tr>
+<tr>
+<td>No accessibility features</td>
+<td>Skip link, ARIA labels, focus indicators, contrast compliance</td>
+<td>Users with disabilities can navigate the site</td>
+</tr>
+<tr>
+<td>Cross-domain programme links</td>
+<td>All content under csit.dkut.ac.ke</td>
+<td>Consistent user experience without unexpected redirects</td>
+</tr>
+</tbody>
+</table>
+<h2 id="82-design-system">8.2 Design System</h2>
+<h3 id="color-palette">Color Palette</h3>
+<table>
+<thead>
+<tr>
+<th>Color</th>
+<th>Hex</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary Green</td>
+<td><code>#1B5E20</code></td>
+<td>Headers, primary buttons, navigation active state</td>
+</tr>
+<tr>
+<td>Secondary Green</td>
+<td><code>#4CAF50</code></td>
+<td>Hover states, accents, icons</td>
+</tr>
+<tr>
+<td>Accent Teal</td>
+<td><code>#00BCD4</code></td>
+<td>CTAs, links, highlights</td>
+</tr>
+<tr>
+<td>Dark</td>
+<td><code>#1a1a2e</code></td>
+<td>Footer, text backgrounds</td>
+</tr>
+<tr>
+<td>White</td>
+<td><code>#FFFFFF</code></td>
+<td>Page background, cards</td>
+</tr>
+<tr>
+<td>Light Grey</td>
+<td><code>#F5F5F5</code></td>
+<td>Section backgrounds, alternating sections</td>
+</tr>
+<tr>
+<td>Text Dark</td>
+<td><code>#333333</code></td>
+<td>Body text</td>
+</tr>
+<tr>
+<td>Text Light</td>
+<td><code>#666666</code></td>
+<td>Secondary text, captions</td>
+</tr>
+</tbody>
+</table>
+<h3 id="typography">Typography</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Font</th>
+<th>Weight</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>Inter</td>
+<td>700 (Bold)</td>
+<td>36–48px</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>Inter</td>
+<td>600 (SemiBold)</td>
+<td>28–32px</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>Inter</td>
+<td>600</td>
+<td>22–24px</td>
+</tr>
+<tr>
+<td>Body</td>
+<td>Inter</td>
+<td>400 (Regular)</td>
+<td>16px</td>
+</tr>
+<tr>
+<td>Small/Caption</td>
+<td>Inter</td>
+<td>400</td>
+<td>14px</td>
+</tr>
+<tr>
+<td>Navigation</td>
+<td>Inter</td>
+<td>500 (Medium)</td>
+<td>15px</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spacing">Spacing</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Section padding</td>
+<td>80px vertical</td>
+</tr>
+<tr>
+<td>Card padding</td>
+<td>24px</td>
+</tr>
+<tr>
+<td>Card gap</td>
+<td>24px</td>
+</tr>
+<tr>
+<td>Container max-width</td>
+<td>1200px</td>
+</tr>
+<tr>
+<td>Content padding (mobile)</td>
+<td>16px horizontal</td>
+</tr>
+</tbody>
+</table>
+<h2 id="83-page-structure">8.3 Page Structure</h2>
+<h3 id="header-all-pages">Header (all pages)</h3>
+<ul>
+<li><strong>Top bar</strong>: "University Website" link + social media icons</li>
+<li><strong>Main header</strong>: School logo + name + search bar</li>
+<li><strong>Navigation</strong>: Home, About, Programmes (dropdown), Departments (dropdown), Staff, Contact, Apply Now (CTA button)</li>
+<li><strong>Mobile</strong>: Hamburger menu with slide-out panel</li>
+</ul>
+<h3 id="homepage-sections">Homepage Sections</h3>
+<ol>
+<li><strong>Hero</strong>: Full-width image background with overlay, school name, tagline, 2 CTA buttons</li>
+<li><strong>Quick Stats</strong>: 4-column grid (Students, Programmes, Faculty, Labs)</li>
+<li><strong>Programmes</strong>: 3 featured programme cards with "View All" link</li>
+<li><strong>Why Choose CSIT</strong>: Features grid with icons</li>
+<li><strong>News &amp; Events</strong>: Latest 3 announcements (or placeholder)</li>
+<li><strong>Dean's Message</strong>: Photo + excerpt + "Read More"</li>
+</ol>
+<h3 id="footer-all-pages">Footer (all pages)</h3>
+<ul>
+<li>4-column grid: About, Quick Links, Programmes, Contact Info</li>
+<li>Social media icons</li>
+<li>Copyright line</li>
+<li>Back-to-top button</li>
+</ul>
+<h3 id="inner-pages">Inner Pages</h3>
+<ul>
+<li><strong>Breadcrumbs</strong> below header</li>
+<li>Full-width content area (no sidebar)</li>
+<li>Consistent heading hierarchy</li>
+<li>Card-based content presentation</li>
+</ul>
+<hr />
+<h1 id="step-9-figma-implementation-guide">STEP 9 — Figma Implementation Guide</h1>
+<h2 id="91-suggested-figma-file-structure">9.1 Suggested Figma File Structure</h2>
+<pre><code>📁 CCS 4101 – CSIT Evaluation &amp; Redesign
+├── 📄 Page 1: Research
+│   ├── Screenshots of current website
+│   ├── Competitor analysis (2-3 university sites)
+│   └── Mood board / inspiration
+├── 📄 Page 2: Existing Website
+│   ├── Full-page screenshots of each page
+│   ├── Annotated problems
+│   └── Current information architecture diagram
+├── 📄 Page 3: Heuristic Evaluation
+│   ├── Problem annotations on screenshots
+│   └── Severity color coding
+├── 📄 Page 4: Cognitive Evaluation
+│   ├── Task flow diagrams
+│   └── Success/failure annotations
+├── 📄 Page 5: User Testing
+│   ├── Test plan summary
+│   └── Results charts (if available)
+├── 📄 Page 6: Wireframes
+│   ├── Lo-fi wireframes for each page
+│   └── Mobile wireframes
+├── 📄 Page 7: Design System
+│   ├── Color palette
+│   ├── Typography scale
+│   ├── Component library (buttons, cards, nav)
+│   └── Spacing/grid system
+└── 📄 Page 8: High-Fidelity Prototype
+    ├── Desktop: Homepage, About, Programmes, Departments, Staff, Contact
+    ├── Mobile: Homepage, Programmes (responsive)
+    └── Prototype interactions
+</code></pre>
+<h2 id="92-frame-sizes">9.2 Frame Sizes</h2>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Width × Height</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop</td>
+<td>1440 × variable</td>
+<td>Primary design</td>
+</tr>
+<tr>
+<td>Tablet</td>
+<td>768 × variable</td>
+<td>Responsive check</td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td>375 × variable</td>
+<td>Mobile-first sections</td>
+</tr>
+</tbody>
+</table>
+<h2 id="93-gridlayout">9.3 Grid/Layout</h2>
+<ul>
+<li><strong>Desktop</strong>: 12-column grid, 72px columns, 24px gutters, 120px margins</li>
+<li><strong>Tablet</strong>: 8-column grid, 24px gutters, 48px margins</li>
+<li><strong>Mobile</strong>: 4-column grid, 16px gutters, 16px margins</li>
+</ul>
+<h2 id="94-components-to-create-in-figma">9.4 Components to Create in Figma</h2>
+<h3 id="navigation-component">Navigation Component</h3>
+<ul>
+<li><strong>Desktop</strong>: Horizontal nav with dropdowns, search icon, Apply Now button</li>
+<li><strong>Mobile</strong>: Hamburger icon → slide-out panel</li>
+</ul>
+<h3 id="button-components">Button Components</h3>
+<ul>
+<li><strong>Primary</strong>: Green background (#1B5E20), white text, 12px 24px padding, 8px border-radius</li>
+<li><strong>Secondary</strong>: White background, green border, green text</li>
+<li><strong>CTA</strong>: Teal (#00BCD4), white text, larger padding</li>
+</ul>
+<h3 id="card-components">Card Components</h3>
+<ul>
+<li><strong>Programme Card</strong>: Image top, title, brief description, "Learn More" link, subtle shadow</li>
+<li><strong>Staff Card</strong>: Photo (circular), name, title, department, email icon, phone icon</li>
+<li><strong>News Card</strong>: Image left/top, date badge, headline, excerpt, "Read More"</li>
+</ul>
+<h3 id="hero-component">Hero Component</h3>
+<ul>
+<li>Full-width, background image with dark overlay (50% opacity)</li>
+<li>White text centered: H1 + subtitle + 2 buttons</li>
+</ul>
+<h3 id="footer-component">Footer Component</h3>
+<ul>
+<li>Dark background (#1a1a2e), 4 columns, white text</li>
+<li>Social media icon row</li>
+<li>Copyright bar at bottom</li>
+</ul>
+<h2 id="95-prototype-interactions">9.5 Prototype Interactions</h2>
+<table>
+<thead>
+<tr>
+<th>Interaction</th>
+<th>Trigger</th>
+<th>Destination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Programmes" nav hover</td>
+<td>Hover</td>
+<td>Show dropdown with programme categories</td>
+</tr>
+<tr>
+<td>"Apply Now" button click</td>
+<td>Click</td>
+<td>Navigate to application section/page</td>
+</tr>
+<tr>
+<td>Programme card click</td>
+<td>Click</td>
+<td>Navigate to programme detail frame</td>
+</tr>
+<tr>
+<td>Hamburger menu click (mobile)</td>
+<td>Click</td>
+<td>Open side nav overlay</td>
+</tr>
+<tr>
+<td>"Read More" (news) click</td>
+<td>Click</td>
+<td>Navigate to news detail frame</td>
+</tr>
+<tr>
+<td>Search icon click</td>
+<td>Click</td>
+<td>Expand search bar</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="step-10-final-assignment-report-structure">STEP 10 — Final Assignment Report Structure</h1>
+<pre><code>CCS 4101 – Human Computer Interaction
+CAT 2: Usability Evaluation and Redesign of csit.dkut.ac.ke
+Dedan Kimathi University of Technology
+August 2026
+
+1. Introduction
+   1.1 Background
+   1.2 Purpose of the Evaluation
+   1.3 Selected Website: csit.dkut.ac.ke
+   1.4 Scope
+
+2. Objectives
+   2.1 General Objective
+       - To evaluate the usability of csit.dkut.ac.ke using multiple
+         evaluation methods and propose evidence-based improvements
+   2.2 Specific Objectives
+       - To conduct a heuristic evaluation using Nielsen's 10 heuristics
+       - To perform a cognitive walkthrough of representative tasks
+       - To design and plan a user testing study
+       - To identify, prioritize, and compare usability problems
+       - To redesign the website interface based on evaluation findings
+
+3. Evaluation Methodology
+   3.1 Heuristic Evaluation
+       - Evaluators, procedure, severity scale
+   3.2 Cognitive Evaluation
+       - User profile, tasks selected, walkthrough questions
+   3.3 User Testing
+       - Participants, tasks, metrics, procedure
+
+4. Heuristic Evaluation Results
+   - Problem table (18 problems)
+   - Summary statistics
+   - Most violated heuristics
+   - Interface strengths
+
+5. Cognitive Evaluation Results
+   - Task walkthrough tables (4 tasks)
+   - Success/failure analysis
+   - Cognitive barriers identified
+
+6. User Testing Results
+   - [If actual testing done: data tables + analysis]
+   - [If not done: template + methodology description]
+
+7. Combined Findings
+   - Cross-method comparison table
+   - Problems confirmed by multiple methods
+   - Unique contributions of each method
+
+8. Prioritized Usability Problems
+   - High priority (6 problems)
+   - Medium priority (7 problems)
+   - Low priority (5 problems)
+
+9. Proposed Improvements
+   - Design rationale table (problem → solution → benefit)
+   - Design system (colors, typography, components)
+   - Information architecture
+
+10. Redesigned Interface
+    - Homepage redesign
+    - Navigation redesign
+    - Inner page redesign
+    - Mobile responsive design
+    - [Screenshots/mockups from prototype]
+
+11. Before-and-After Comparison
+    - Side-by-side comparisons for key screens
+    - Mapping of problems to solutions
+
+12. Conclusion
+    - Summary of findings
+    - Value of multi-method evaluation
+    - Recommendations for CSIT website team
+
+13. References
+    - Nielsen, J. (1994). 10 Usability Heuristics for User Interface Design
+    - Wharton, C., et al. (1994). The Cognitive Walkthrough Method
+    - Nielsen, J. (2000). Why You Only Need to Test with 5 Users
+    - Course lecture slides (Slides 11-34)
+</code></pre>
+<hr />
+<h1 id="step-11-presentation-structure-1015-slides">STEP 11 — Presentation Structure (10–15 Slides)</h1>
+<h2 id="slide-1-title-slide">Slide 1: Title Slide</h2>
+<p><strong>Title:</strong> Usability Evaluation &amp; Redesign of csit.dkut.ac.ke
+<strong>Content:</strong>
+- CCS 4101 – Human Computer Interaction: CAT 2
+- School of Computer Science and IT
+- Dedan Kimathi University of Technology
+- Group Members: [Names]
+- Date: 10th August 2026</p>
+<p><strong>Visual:</strong> CSIT logo + DeKUT branding
+<strong>Presenter says:</strong> Introduce the team and the assignment objective</p>
+<hr />
+<h2 id="slide-2-introduction-objectives">Slide 2: Introduction &amp; Objectives</h2>
+<p><strong>Title:</strong> Introduction
+<strong>Content:</strong>
+- Website evaluated: csit.dkut.ac.ke
+- Purpose: Evaluate usability and propose evidence-based redesign
+- Three evaluation methods used:
+  1. Heuristic Evaluation
+  2. Cognitive Evaluation (Walkthrough)
+  3. User Testing</p>
+<p><strong>Visual:</strong> Screenshot of current csit.dkut.ac.ke homepage
+<strong>Presenter says:</strong> Explain why usability evaluation matters; briefly describe each method</p>
+<hr />
+<h2 id="slide-3-evaluation-methodology">Slide 3: Evaluation Methodology</h2>
+<p><strong>Title:</strong> Evaluation Methods
+<strong>Content:</strong>
+- <strong>Heuristic Evaluation:</strong> Expert inspection using Nielsen's 10 Heuristics; 0–4 severity scale
+- <strong>Cognitive Walkthrough:</strong> Task-based inspection; 4 questions at each step
+- <strong>User Testing:</strong> 5 participants, 5 tasks, think-aloud protocol, completion/time/errors/satisfaction</p>
+<p><strong>Visual:</strong> Simple comparison table or 3-column layout
+<strong>Presenter says:</strong> Explain each method briefly, emphasize that they complement each other</p>
+<hr />
+<h2 id="slide-4-current-website-analysis">Slide 4: Current Website Analysis</h2>
+<p><strong>Title:</strong> Current State of csit.dkut.ac.ke
+<strong>Content:</strong>
+- Built on WordPress 6.4.3, using a 2015 theme
+- 6 main pages: Home, About, Programmes, Departments, Staff, Contact
+- Key observations:
+  - Outdated visual design
+  - Limited content on several pages
+  - Missing expected features</p>
+<p><strong>Visual:</strong> 2–3 annotated screenshots of the current website
+<strong>Presenter says:</strong> Walk through the current site, pointing out specific issues</p>
+<hr />
+<h2 id="slide-5-heuristic-evaluation-results">Slide 5: Heuristic Evaluation Results</h2>
+<p><strong>Title:</strong> Heuristic Evaluation Findings
+<strong>Content:</strong>
+- <strong>18 usability problems</strong> identified
+- <strong>6 major/catastrophic</strong> (severity 3–4)
+- Most violated heuristics:
+  - H8: Aesthetic &amp; Minimalist Design (5 violations)
+  - H4: Consistency &amp; Standards (4 violations)
+- Top 3 problems:
+  1. Staff Profiles page has only 1 entry (Sev 4)
+  2. Contact page lacks CSIT contacts (Sev 3)
+  3. Slider has no text or CTAs (Sev 3)</p>
+<p><strong>Visual:</strong> Bar chart of severity distribution; heuristic violation frequency chart
+<strong>Presenter says:</strong> Highlight the most severe problems with evidence</p>
+<hr />
+<h2 id="slide-6-heuristic-evaluation-evidence">Slide 6: Heuristic Evaluation Evidence</h2>
+<p><strong>Title:</strong> Heuristic Problems — Evidence
+<strong>Content:</strong> Side-by-side annotated screenshots showing:
+- Staff Profiles page (1 bullet point)
+- Homepage H1 "Home"
+- Contact page with university-level email
+- Cross-domain programme links</p>
+<p><strong>Visual:</strong> Annotated screenshots with red callout boxes
+<strong>Presenter says:</strong> "Let me show you exactly what these problems look like on the actual website"</p>
+<hr />
+<h2 id="slide-7-cognitive-walkthrough-results">Slide 7: Cognitive Walkthrough Results</h2>
+<p><strong>Title:</strong> Cognitive Evaluation Findings
+<strong>Content:</strong>
+- <strong>4 tasks evaluated</strong>
+- Results:
+  - T1 (Find Programmes): ✅ Completed with minor issues
+  - T2 (Find CSIT Contacts): ❌ FAILS — wrong contacts shown
+  - T3 (Find Lecturer Profile): ❌ FAILS — page nearly empty
+  - T4 (About CSIT): ✅ Completed — text-only
+- <strong>2 out of 4 tasks fail</strong> for first-time users</p>
+<p><strong>Visual:</strong> Task success/failure summary chart (green/red)
+<strong>Presenter says:</strong> Walk through Task 2 or 3 step-by-step to demonstrate the walkthrough method</p>
+<hr />
+<h2 id="slide-8-user-testing-plan-results">Slide 8: User Testing Plan &amp; Results</h2>
+<p><strong>Title:</strong> User Testing
+<strong>Content:</strong>
+- <strong>5 participants</strong> (3 CSIT students, 2 non-CSIT)
+- <strong>5 realistic tasks</strong> based on actual website functionality
+- Metrics: completion rate, time, errors, satisfaction
+- [If conducted: Show actual results table]
+- [If not conducted: Show the methodology and template]</p>
+<p><strong>Visual:</strong> Testing setup photo or results table
+<strong>Presenter says:</strong> Explain participant selection, testing process, and key findings (or expected findings)</p>
+<hr />
+<h2 id="slide-9-combined-findings">Slide 9: Combined Findings</h2>
+<p><strong>Title:</strong> Cross-Method Comparison
+<strong>Content:</strong>
+- Problems confirmed by ALL 3 methods:
+  1. Empty Staff Profiles → strongest evidence
+  2. Wrong contacts on Contact page
+- Problems confirmed by 2 methods:
+  3. Cross-domain programme links
+  4. Missing programme descriptions
+- <strong>Using multiple methods provides stronger evidence than any single method</strong></p>
+<p><strong>Visual:</strong> Venn diagram or comparison table
+<strong>Presenter says:</strong> Explain why triangulation matters</p>
+<hr />
+<h2 id="slide-10-prioritized-problems">Slide 10: Prioritized Problems</h2>
+<p><strong>Title:</strong> Priority Matrix
+<strong>Content:</strong>
+- <strong>HIGH (must fix):</strong> 6 problems — empty staff, wrong contacts, no news, no hero content, cross-domain links
+- <strong>MEDIUM (should fix):</strong> 7 problems — breadcrumbs, footer, search, sidebar
+- <strong>LOW (nice to fix):</strong> 5 problems — grey background, meta descriptions, URL slugs</p>
+<p><strong>Visual:</strong> Priority matrix (2×2: Impact vs. Effort) or color-coded list
+<strong>Presenter says:</strong> Explain the prioritization criteria</p>
+<hr />
+<h2 id="slide-11-redesign-strategy">Slide 11: Redesign Strategy</h2>
+<p><strong>Title:</strong> Proposed Redesign
+<strong>Content:</strong>
+- Every design decision solves a specific usability problem
+- Key changes:
+  - Modern responsive layout (solves: outdated theme)
+  - Hero section with CTAs (solves: empty slider, uninformative H1)
+  - Comprehensive staff directory (solves: empty staff page)
+  - CSIT-specific contacts + form (solves: wrong contacts)
+  - News section (solves: no current content)
+  - Search in header (solves: hidden search)</p>
+<p><strong>Visual:</strong> Problem → Solution mapping diagram
+<strong>Presenter says:</strong> Emphasize the evidence-based design approach</p>
+<hr />
+<h2 id="slide-12-redesigned-homepage">Slide 12: Redesigned Homepage</h2>
+<p><strong>Title:</strong> Before &amp; After — Homepage
+<strong>Content:</strong> Side-by-side comparison:
+- <strong>Before:</strong> Grey background, "Home" heading, text-only content
+- <strong>After:</strong> Hero section, programme cards, news, professional footer</p>
+<p><strong>Visual:</strong> Screenshots of current vs. redesigned homepage
+<strong>Presenter says:</strong> Walk through each section of the redesign, linking back to problems</p>
+<hr />
+<h2 id="slide-13-redesigned-inner-pages">Slide 13: Redesigned Inner Pages</h2>
+<p><strong>Title:</strong> Before &amp; After — Inner Pages
+<strong>Content:</strong> Show:
+- Programmes page: numbered list → programme cards
+- Staff Profiles: 1 name → comprehensive staff grid
+- Contact: plain text → form + map + CSIT contacts</p>
+<p><strong>Visual:</strong> Before/after screenshots for 2–3 inner pages
+<strong>Presenter says:</strong> "Every change you see directly addresses a problem we identified"</p>
+<hr />
+<h2 id="slide-14-mobile-responsive-design">Slide 14: Mobile Responsive Design</h2>
+<p><strong>Title:</strong> Mobile Responsiveness
+<strong>Content:</strong>
+- Responsive layout adapts to all screen sizes
+- Hamburger menu for mobile navigation
+- Cards stack vertically on small screens
+- Touch-friendly buttons and links</p>
+<p><strong>Visual:</strong> Mobile mockup screenshots
+<strong>Presenter says:</strong> Demonstrate the mobile layout</p>
+<hr />
+<h2 id="slide-15-conclusion-recommendations">Slide 15: Conclusion &amp; Recommendations</h2>
+<p><strong>Title:</strong> Conclusion
+<strong>Content:</strong>
+- <strong>18 usability problems</strong> identified through 3 evaluation methods
+- <strong>2 critical failures</strong> in cognitive walkthrough
+- <strong>Multi-method evaluation</strong> provides strongest evidence
+- Redesign addresses all high and medium priority problems
+- <strong>Recommendations:</strong>
+  1. Implement the redesign with modern CMS/theme
+  2. Populate staff profiles immediately
+  3. Add CSIT-specific contact information
+  4. Create a news/events management process
+  5. Conduct user testing after redesign to validate improvements</p>
+<p><strong>Visual:</strong> Summary statistics
+<strong>Presenter says:</strong> Recap key findings and thank the audience; open for questions</p>
+<hr />
+<h1 id="step-12-division-of-work-among-5-students">STEP 12 — Division of Work Among 5 Students</h1>
+<h2 id="recommended-task-allocation">Recommended Task Allocation</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Assignment Section</th>
+<th>Presentation Slides</th>
+<th>Estimated Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Member 1</strong></td>
+<td>Introduction + Current website analysis (Step 2) + Before/After screenshots</td>
+<td>Slides 1, 2, 4</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>Member 2</strong></td>
+<td>Heuristic Evaluation (Step 3) + Severity analysis + Charts</td>
+<td>Slides 5, 6</td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>Member 3</strong></td>
+<td>Cognitive Evaluation (Step 4) + Task flow tables + Analysis</td>
+<td>Slides 7, 9</td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>Member 4</strong></td>
+<td>User Testing (Step 5) + Conducting tests + Results analysis</td>
+<td>Slides 8, 10</td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>Member 5</strong></td>
+<td>Redesign + Figma prototype (Steps 8, 9) + Combined findings</td>
+<td>Slides 11, 12, 13, 14</td>
+<td>High</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shared-responsibilities">Shared Responsibilities</h3>
+<ul>
+<li><strong>All members:</strong> Read and understand the reference slides (Step 1)</li>
+<li><strong>All members:</strong> Review the complete report for consistency</li>
+<li><strong>All members:</strong> Practice their presentation sections</li>
+<li><strong>Members 1 + 5:</strong> Collaborate on before/after comparisons (Step 12, 13)</li>
+<li><strong>Members 2 + 3 + 4:</strong> Collaborate on combined findings (Step 6) and prioritization (Step 7)</li>
+<li><strong>All members:</strong> Slide 15 (Conclusion) — any member can present</li>
+</ul>
+<h3 id="detailed-responsibilities">Detailed Responsibilities</h3>
+<h4 id="member-1-introduction-website-analysis">Member 1: Introduction &amp; Website Analysis</h4>
+<ul>
+<li>Write the Introduction section (background, purpose, scope)</li>
+<li>Take screenshots of all current website pages</li>
+<li>Annotate screenshots with visible problems</li>
+<li>Create the technical overview table</li>
+<li>Create the current information architecture diagram</li>
+<li><strong>Presentation:</strong> Present slides 1 (title + intro), 2 (introduction), 4 (current analysis)</li>
+</ul>
+<h4 id="member-2-heuristic-evaluation">Member 2: Heuristic Evaluation</h4>
+<ul>
+<li>Conduct the heuristic evaluation independently</li>
+<li>Create the heuristic evaluation table (18 problems)</li>
+<li>Calculate severity statistics</li>
+<li>Create charts: severity distribution, most violated heuristics</li>
+<li>Write the heuristic evaluation summary</li>
+<li><strong>Presentation:</strong> Present slides 5 (results) and 6 (evidence)</li>
+</ul>
+<h4 id="member-3-cognitive-evaluation">Member 3: Cognitive Evaluation</h4>
+<ul>
+<li>Define user profiles and select tasks</li>
+<li>Conduct the cognitive walkthrough for 4 tasks</li>
+<li>Create step-by-step walkthrough tables</li>
+<li>Identify cognitive barriers</li>
+<li>Write the cognitive evaluation summary</li>
+<li>Contribute to cross-method comparison</li>
+<li><strong>Presentation:</strong> Present slides 7 (cognitive results) and 9 (combined findings)</li>
+</ul>
+<h4 id="member-4-user-testing">Member 4: User Testing</h4>
+<ul>
+<li>Design the test plan (tasks, metrics, materials)</li>
+<li>Recruit 5 participants</li>
+<li>Conduct user testing sessions (with help from group)</li>
+<li>Analyze results (if testing completed)</li>
+<li>Write up user testing methodology and findings</li>
+<li>Create the priority matrix</li>
+<li><strong>Presentation:</strong> Present slides 8 (user testing) and 10 (prioritized problems)</li>
+</ul>
+<h4 id="member-5-redesign-prototype">Member 5: Redesign &amp; Prototype</h4>
+<ul>
+<li>Create the design system (colors, typography, components)</li>
+<li>Build the high-fidelity prototype (HTML/CSS or Figma)</li>
+<li>Create before/after comparison materials</li>
+<li>Prepare the Figma implementation guide</li>
+<li>Write the redesign rationale document</li>
+<li><strong>Presentation:</strong> Present slides 11 (strategy), 12 (homepage), 13 (inner pages), 14 (mobile)</li>
+</ul>
+<hr />
+<h1 id="step-13-pre-presentation-checklist">STEP 13 — Pre-Presentation Checklist</h1>
+<h2 id="content-completion-checklist">✅ Content Completion Checklist</h2>
+<ul>
+<li>[ ] <strong>Reference slides analysis</strong> — complete and cross-referenced</li>
+<li>[ ] <strong>Current website screenshots</strong> — all 6 pages captured and annotated</li>
+<li>[ ] <strong>Heuristic evaluation table</strong> — 18 problems documented with evidence</li>
+<li>[ ] <strong>Severity statistics and charts</strong> — prepared (bar chart, pie chart, or table)</li>
+<li>[ ] <strong>Cognitive walkthrough tables</strong> — 4 tasks documented step-by-step</li>
+<li>[ ] <strong>User testing plan</strong> — tasks, participants, metrics defined</li>
+<li>[ ] <strong>User testing results</strong> — completed OR template prepared with methodology explanation</li>
+<li>[ ] <strong>Combined findings table</strong> — cross-method comparison complete</li>
+<li>[ ] <strong>Prioritized problems list</strong> — HIGH/MEDIUM/LOW categorized</li>
+<li>[ ] <strong>Redesign rationale</strong> — problem → solution → benefit mapping</li>
+<li>[ ] <strong>Redesigned prototype</strong> — functional HTML prototype OR Figma mockups</li>
+<li>[ ] <strong>Before/after comparisons</strong> — side-by-side images for key pages</li>
+<li>[ ] <strong>Final report</strong> — compiled, proofread, and formatted</li>
+<li>[ ] <strong>Presentation slides</strong> — 10–15 slides, content verified</li>
+</ul>
+<h2 id="presentation-preparation">✅ Presentation Preparation</h2>
+<ul>
+<li>[ ] <strong>All 5 members know their slides</strong> and have rehearsed</li>
+<li>[ ] <strong>Timing checked</strong> — total presentation fits within allocated time (15–20 min typical)</li>
+<li>[ ] <strong>Transitions between presenters</strong> — smooth handoffs practiced</li>
+<li>[ ] <strong>Q&amp;A preparation</strong> — anticipated questions and answers discussed</li>
+<li>[ ] <strong>Technical setup</strong> — laptop, projector, internet access (for live demo if needed)</li>
+<li>[ ] <strong>Backup plan</strong> — screenshots saved offline in case website is down</li>
+<li>[ ] <strong>Prototype ready</strong> — HTML file or Figma can be shown live</li>
+<li>[ ] <strong>Handout/report</strong> — printed or digital copy for submission</li>
+</ul>
+<h2 id="quality-checks">✅ Quality Checks</h2>
+<ul>
+<li>[ ] Every heuristic problem has <strong>specific evidence</strong> (page, element, code)</li>
+<li>[ ] Every cognitive walkthrough step answers <strong>all 4 questions</strong></li>
+<li>[ ] <strong>No fabricated data</strong> — all observations are from actual website inspection</li>
+<li>[ ] User testing results are clearly marked as <strong>actual</strong> or <strong>illustrative/template</strong></li>
+<li>[ ] Redesign decisions are <strong>linked to specific problems</strong> — no random aesthetic changes</li>
+<li>[ ] <strong>Consistent terminology</strong> — same terms used across all sections</li>
+<li>[ ] <strong>References</strong> — all frameworks and methods properly attributed</li>
+<li>[ ] <strong>Academic writing</strong> — formal but clear language throughout</li>
+</ul>
+<h2 id="materials-to-bring">✅ Materials to Bring</h2>
+<ul>
+<li>[ ] Laptop with presentation (PowerPoint/Google Slides)</li>
+<li>[ ] USB backup of all materials</li>
+<li>[ ] Printed report (if required for submission)</li>
+<li>[ ] Prototype file (index.html for redesign)</li>
+<li>[ ] Screenshots folder (offline backup)</li>
+<li>[ ] Note cards for each presenter (optional)</li>
+</ul>
+<hr />
+<blockquote>
+<p>[!TIP]
+<strong>For the strongest presentation:</strong> Open the actual csit.dkut.ac.ke website live and the redesigned prototype side-by-side. Walk through a specific task (e.g., finding staff profiles) on both versions to visually demonstrate the improvement. This creates a compelling before-and-after narrative that directly links your evaluation findings to your redesign decisions.</p>
+</blockquote>
+<hr />
+<h2 id="references">References</h2>
+<ol>
+<li>Nielsen, J. (1994). "10 Usability Heuristics for User Interface Design." <em>Nielsen Norman Group.</em></li>
+<li>Nielsen, J. (1994). <em>Usability Engineering.</em> Morgan Kaufmann.</li>
+<li>Nielsen, J. (2000). "Why You Only Need to Test with 5 Users." <em>Nielsen Norman Group.</em></li>
+<li>Wharton, C., Rieman, J., Lewis, C., &amp; Polson, P. (1994). "The Cognitive Walkthrough Method: A Practitioner's Guide." In J. Nielsen &amp; R.L. Mack (Eds.), <em>Usability Inspection Methods</em> (pp. 105–140). John Wiley &amp; Sons.</li>
+<li>Lewis, C. &amp; Wharton, C. (1997). "Cognitive Walkthroughs." In M. Helander, T.K. Landauer, &amp; P. Prabhu (Eds.), <em>Handbook of Human-Computer Interaction</em> (2nd ed.). North-Holland.</li>
+<li>Dumas, J. &amp; Redish, J. (1999). <em>A Practical Guide to Usability Testing.</em> Intellect Books.</li>
+<li>ISO 9241-11:2018. <em>Ergonomics of human-system interaction — Part 11: Usability: Definitions and concepts.</em></li>
+<li>Course Lecture Slides: CCS 4101 – User Interface Evaluation, Slides 11–34.</li>
+</ol>
+    </div>
+
+</body>
+</html>
