@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeKUT Course Registration & ERD | Figma Prototype Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --figma-bg: #1E1E1E;
+            --figma-topbar: #2C2C2C;
+            --figma-panel: #2C2C2C;
+            --figma-border: #383838;
+            --figma-active: #0D99FF;
+            --figma-text: #FFFFFF;
+            --figma-muted: #B3B3B3;
+            --primary: #1B5E20;
+            --primary-light: #2E7D32;
+            --secondary: #4CAF50;
+            --accent: #00BCD4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--figma-bg);
+            color: var(--figma-text);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* ─── Figma Topbar ─── */
+        .figma-topbar {
+            height: 48px;
+            background: var(--figma-topbar);
+            border-bottom: 1px solid var(--figma-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            font-size: 0.85rem;
+            z-index: 100;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .figma-logo {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #F24E1E, #A259FF, #1ABCFE, #0ACF83);
+            border-radius: 4px;
+        }
+
+        .filename-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .badge-tag {
+            background: rgba(13, 153, 255, 0.2);
+            color: var(--figma-active);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .topbar-tools {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,0,0,0.2);
+            padding: 4px;
+            border-radius: 6px;
+        }
+
+        .tool-btn {
+            background: transparent;
+            border: none;
+            color: var(--figma-muted);
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .tool-btn:hover, .tool-btn.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .tool-btn.active {
+            color: var(--figma-active);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-play {
+            background: var(--figma-active);
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .btn-play:hover {
+            background: #007BE5;
+        }
+
+        /* ─── Main Workspace ─── */
+        .figma-workspace {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* ─── Left Sidebar (Layers) ─── */
+        .figma-sidebar {
+            width: 260px;
+            background: var(--figma-panel);
+            border-right: 1px solid var(--figma-border);
+            display: flex;
+            flex-direction: column;
+            font-size: 0.82rem;
+        }
+
+        .sidebar-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--figma-border);
+            font-weight: 700;
+            color: var(--figma-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.75rem;
+        }
+
+        .tree-view {
+            padding: 8px 0;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .tree-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            cursor: pointer;
+            color: var(--figma-muted);
+            transition: all 0.15s;
+        }
+
+        .tree-item:hover {
+            background: rgba(255,255,255,0.05);
+            color: white;
+        }
+
+        .tree-item.selected {
+            background: rgba(13, 153, 255, 0.15);
+            color: var(--figma-active);
+            font-weight: 600;
+        }
+
+        .tree-item.indent-1 { padding-left: 32px; }
+        .tree-item.indent-2 { padding-left: 48px; }
+
+        /* ─── Center Canvas ─── */
+        .figma-canvas {
+            flex: 1;
+            background: #121212;
+            background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+            overflow: auto;
+            padding: 60px;
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        /* ─── Canvas Frame Container ─── */
+        .artboard-frame {
+            background: var(--figma-bg);
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .frame-header {
+            position: absolute;
+            top: -30px;
+            left: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--figma-muted);
+            font-weight: 600;
+        }
+
+        .frame-header .title { color: white; }
+
+        /* Screen 1: Login Frame */
+        .screen-login {
+            width: 960px;
+            height: 600px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            color: #333;
+        }
+
+        .screen-brand {
+            width: 50%;
+            background: linear-gradient(135deg, #0d3d13, #1B5E20);
+            color: white;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .screen-brand h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .screen-brand p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .screen-form {
+            width: 50%;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            color: #0f172a;
+            margin-bottom: 24px;
+        }
+
+        .mock-input {
+            width: 100%;
+            height: 44px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .mock-btn {
+            width: 100%;
+            height: 44px;
+            background: #1B5E20;
+            color: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+
+        /* Screen 2: ERD Diagram Frame */
+        .screen-erd {
+            width: 1000px;
+            height: 600px;
+            background: #F8FAFC;
+            border-radius: 8px;
+            padding: 40px;
+            position: relative;
+            color: #1a1a2e;
+        }
+
+        .erd-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #0F172A;
+        }
+
+        .erd-grid {
+            display: flex;
+            gap: 32px;
+            align-items: flex-start;
+        }
+
+        .erd-table {
+            width: 220px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border: 1px solid #E2E8F0;
+            overflow: hidden;
+        }
+
+        .erd-head {
+            background: #1B5E20;
+            color: white;
+            padding: 10px 14px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .erd-head.teal { background: #00838F; }
+
+        .erd-row {
+            padding: 8px 14px;
+            border-bottom: 1px solid #F1F5F9;
+            font-size: 0.78rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .erd-row .key { font-weight: 700; color: #D97706; }
+        .erd-row .fk { font-weight: 700; color: #0284C7; }
+
+        /* ─── Right Inspector Panel ─── */
+        .figma-inspector {
+            width: 280px;
+            background: var(--figma-panel);
+            border-left: 1px solid var(--figma-border);
+            display: flex;
+            flex-direction: column;
+            font-size: 0.82rem;
+        }
+
+        .inspector-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--figma-border);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            color: var(--figma-muted);
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            color: white;
+            border-bottom: 2px solid var(--figma-active);
+        }
+
+        .inspector-body {
+            padding: 16px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .prop-group {
+            margin-bottom: 20px;
+        }
+
+        .prop-title {
+            color: var(--figma-muted);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .prop-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.82rem;
+        }
+
+        .color-chip {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .code-block {
+            background: #181818;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #A7F3D0;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Topbar -->
+    <div class="figma-topbar">
+        <div class="topbar-left">
+            <div class="figma-logo"></div>
+            <div class="filename-box">
+                DeKUT Course Registration & ERD
+                <span class="badge-tag">Design System</span>
+            </div>
+        </div>
+
+        <div class="topbar-tools">
+            <button class="tool-btn active">Move (V)</button>
+            <button class="tool-btn">Frame (F)</button>
+            <button class="tool-btn">Text (T)</button>
+            <button class="tool-btn">Inspect</button>
+        </div>
+
+        <div class="topbar-right">
+            <span style="color:var(--figma-muted); font-size:0.8rem;">Zoom: 100%</span>
+            <a href="login.html" target="_blank" class="btn-play">
+                <span>▶</span> Present Prototype
+            </a>
+        </div>
+    </div>
+
+    <!-- Workspace -->
+    <div class="figma-workspace">
+
+        <!-- Left Sidebar: Layers Tree -->
+        <div class="figma-sidebar">
+            <div class="sidebar-header">Layers / Artboards</div>
+            <div class="tree-view">
+                <div class="tree-item selected" onclick="scrollToFrame('frame-login')">
+                    <span>🖼️</span> 1. Student Login UI
+                </div>
+                <div class="tree-item indent-1"><span>📦</span> Left Brand Panel</div>
+                <div class="tree-item indent-1"><span>📦</span> Right Form Card</div>
+                
+                <div class="tree-item" onclick="scrollToFrame('frame-signup')">
+                    <span>🖼️</span> 2. Student Registration UI
+                </div>
+
+                <div class="tree-item" onclick="scrollToFrame('frame-erd')">
+                    <span>🖼️</span> 3. Relational ER Diagram
+                </div>
+                <div class="tree-item indent-1"><span>🗂️</span> Student Table</div>
+                <div class="tree-item indent-1"><span>🗂️</span> Course Table</div>
+                <div class="tree-item indent-1"><span>🗂️</span> Enrolment Table</div>
+                <div class="tree-item indent-1"><span>🗂️</span> Prerequisite Table</div>
+                <div class="tree-item indent-1"><span>🗂️</span> Department Table</div>
+            </div>
+        </div>
+
+        <!-- Center Canvas -->
+        <div class="figma-canvas" id="canvas">
+
+            <!-- Artboard 1: Login UI -->
+            <div class="artboard-frame" id="frame-login">
+                <div class="frame-header">
+                    <span>Frame</span>
+                    <span class="title">1. Student Login UI (1440 x 900)</span>
+                </div>
+                <div class="screen-login">
+                    <div class="screen-brand">
+                        <h2>DEDAN KIMATHI UNIVERSITY OF TECHNOLOGY</h2>
+                        <p>School of Computer Science & IT Student Portal</p>
+                    </div>
+                    <div class="screen-form">
+                        <div class="form-title">Welcome Back</div>
+                        <div class="mock-input">patrick@students.dkut.ac.ke</div>
+                        <div class="mock-input">••••••••••••</div>
+                        <div class="mock-btn">Sign In</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artboard 2: ER Diagram -->
+            <div class="artboard-frame" id="frame-erd">
+                <div class="frame-header">
+                    <span>Frame</span>
+                    <span class="title">2. Relational Database ER Diagram (1000 x 600)</span>
+                </div>
+                <div class="screen-erd">
+                    <div class="erd-title">Course Registration Database ERD</div>
+                    <div class="erd-grid">
+                        
+                        <!-- Student Table -->
+                        <div class="erd-table">
+                            <div class="erd-head">Student</div>
+                            <div class="erd-row"><span>student_id</span> <span class="key">PK</span></div>
+                            <div class="erd-row"><span>first_name</span> <span>VARCHAR</span></div>
+                            <div class="erd-row"><span>last_name</span> <span>VARCHAR</span></div>
+                            <div class="erd-row"><span>email</span> <span>VARCHAR</span></div>
+                            <div class="erd-row"><span>programme</span> <span>VARCHAR</span></div>
+                            <div class="erd-row"><span>gpa</span> <span>DECIMAL</span></div>
+                        </div>
+
+                        <!-- Enrolment Table -->
+                        <div class="erd-table">
+                            <div class="erd-head teal">Enrolment</div>
+                            <div class="erd-row"><span>enrolment_id</span> <span class="key">PK</span></div>
+                            <div class="erd-row"><span>student_id</span> <span class="fk">FK</span></div>
+                            <div class="erd-row"><span>course_code</span> <span class="fk">FK</span></div>
+                            <div class="erd-row"><span>semester</span> <span>VARCHAR</span></div>
+                            <div class="erd-row"><span>status</span> <span>VARCHAR</span></div>
+                        </div>
+
+                        <!-- Course Table -->
+                        <div class="erd-table">
+                            <div class="erd-head">Course</div>
+                            <div class="erd-row"><span>course_code</span> <span class="key">PK</span></div>
+                            <div class="erd-row"><span>title</span> <span>VARCHAR</span></div>
+                            <div class="erd-row"><span>credits</span> <span>INT</span></div>
+                            <div class="erd-row"><span>capacity</span> <span>INT</span></div>
+                            <div class="erd-row"><span>department_id</span> <span class="fk">FK</span></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Inspector Panel -->
+        <div class="figma-inspector">
+            <div class="inspector-tabs">
+                <button class="tab-btn active">Design</button>
+                <button class="tab-btn">Inspect CSS</button>
+            </div>
+            <div class="inspector-body">
+                <div class="prop-group">
+                    <div class="prop-title">Design Tokens</div>
+                    <div class="prop-row">
+                        <span><span class="color-chip" style="background:#1B5E20;"></span>Primary Green</span>
+                        <code>#1B5E20</code>
+                    </div>
+                    <div class="prop-row">
+                        <span><span class="color-chip" style="background:#0D3D13;"></span>Brand Dark</span>
+                        <code>#0D3D13</code>
+                    </div>
+                    <div class="prop-row">
+                        <span><span class="color-chip" style="background:#00BCD4;"></span>Accent Teal</span>
+                        <code>#00BCD4</code>
+                    </div>
+                </div>
+
+                <div class="prop-group">
+                    <div class="prop-title">CSS Code Export</div>
+                    <div class="code-block">
+/* DeKUT Brand Theme */
+background: linear-gradient(
+  135deg,
+  #0d3d13,
+  #1B5E20
+);
+border-radius: 16px;
+box-shadow: 0 12px 32px 
+  rgba(0,0,0,0.1);
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function scrollToFrame(id) {
+            const frame = document.getElementById(id);
+            if (frame) {
+                frame.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+            }
+        }
+    </script>
+</body>
+</html>
