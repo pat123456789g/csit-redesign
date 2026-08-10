@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figma Presentation Player - DeKUT Course Registration Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0E0E0E;
+            --bar-dark: #1E1E1E;
+            --text-light: #FFFFFF;
+            --text-muted: #888888;
+            --accent: #0D99FF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* ─── Figma Presentation Topbar ─── */
+        .proto-topbar {
+            height: 48px;
+            background: var(--bar-dark);
+            border-bottom: 1px solid #2C2C2C;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            font-size: 0.85rem;
+            z-index: 100;
+        }
+
+        .proto-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .figma-icon {
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg, #F24E1E, #A259FF, #1ABCFE, #0ACF83);
+            border-radius: 4px;
+        }
+
+        .proto-nav {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .slide-counter {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .btn-icon {
+            background: rgba(255,255,255,0.08);
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .btn-icon:hover {
+            background: rgba(255,255,255,0.18);
+        }
+
+        /* ─── Presentation Stage ─── */
+        .stage {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .slide-frame {
+            display: none;
+            width: 1280px;
+            height: 720px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+            overflow: hidden;
+            animation: zoomIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .slide-frame.active {
+            display: flex;
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Slide 1: Login UI */
+        .login-slide {
+            width: 100%;
+            height: 100%;
+            display: flex;
+        }
+
+        .brand-col {
+            width: 50%;
+            background: linear-gradient(135deg, #0d3d13, #1B5E20);
+            color: white;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand-col h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.8rem;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .form-col {
+            width: 50%;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+            color: #0f172a;
+        }
+
+        .form-col h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 24px;
+        }
+
+        .input-box {
+            width: 100%;
+            height: 48px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 48px;
+            background: #1B5E20;
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(27,94,32,0.2);
+        }
+
+        /* Slide 2: ER Diagram */
+        .erd-slide {
+            width: 100%;
+            height: 100%;
+            background: #F8FAFC;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            color: #0F172A;
+        }
+
+        .erd-slide h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 32px;
+        }
+
+        .erd-tables-row {
+            display: flex;
+            gap: 28px;
+            justify-content: center;
+        }
+
+        .erd-card {
+            width: 220px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            border: 1px solid #E2E8F0;
+            overflow: hidden;
+        }
+
+        .erd-header {
+            background: #1B5E20;
+            color: white;
+            padding: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .erd-header.teal { background: #00838F; }
+
+        .erd-item {
+            padding: 10px 14px;
+            border-bottom: 1px solid #F1F5F9;
+            font-size: 0.82rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .key-pk { color: #D97706; font-weight: 700; }
+        .key-fk { color: #0284C7; font-weight: 700; }
+
+        /* Slide 3: Dashboard Overview */
+        .dash-slide {
+            width: 100%;
+            height: 100%;
+            background: #F1F5F9;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dash-top {
+            background: #0d3d13;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dash-body {
+            padding: 36px 40px;
+            flex: 1;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            text-align: center;
+        }
+
+        .stat-val {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1B5E20;
+        }
+
+        .stat-lbl {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* Hotspot hint */
+        .hotspot-hint {
+            position: absolute;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(13, 153, 255, 0.9);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ─── Bottom Navigation Bar ─── */
+        .proto-bottombar {
+            height: 48px;
+            background: var(--bar-dark);
+            border-top: 1px solid #2C2C2C;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .nav-arrow {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 4px 12px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .nav-arrow:hover {
+            background: rgba(255,255,255,0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Figma Presentation Header -->
+    <div class="proto-topbar">
+        <div class="proto-title">
+            <div class="figma-icon"></div>
+            <span>DeKUT Course Registration & ERD — Figma Presentation</span>
+        </div>
+
+        <div class="proto-nav">
+            <span class="slide-counter" id="slideCounter">Slide 1 of 3</span>
+            <button class="btn-icon" onclick="restartPresentation()">↻ Restart</button>
+            <a href="index.html" class="btn-icon" style="text-decoration:none;">🌐 Exit Presentation</a>
+        </div>
+    </div>
+
+    <!-- Presentation Stage Container -->
+    <div class="stage">
+
+        <!-- Slide 1: Login Frame -->
+        <div class="slide-frame active" id="slide1">
+            <div class="login-slide">
+                <div class="brand-col">
+                    <h1>DEDAN KIMATHI UNIVERSITY OF TECHNOLOGY</h1>
+                    <p>School of Computer Science & IT Course Registration Portal</p>
+                </div>
+                <div class="form-col">
+                    <h2>Student Login</h2>
+                    <div class="input-wrapper">
+                        <div class="input-box">patrick@students.dkut.ac.ke</div>
+                        <div class="input-box">••••••••••••</div>
+                    </div>
+                    <div class="submit-btn" onclick="nextSlide()">Sign In (Click to Prototype Dashboard →)</div>
+                </div>
+            </div>
+            <div class="hotspot-hint">⚡ Click 'Sign In' or use Arrow Keys to navigate</div>
+        </div>
+
+        <!-- Slide 2: Dashboard Overview -->
+        <div class="slide-frame" id="slide2">
+            <div class="dash-slide">
+                <div class="dash-top">
+                    <h2 style="font-family:'Outfit',sans-serif; font-size:1.4rem;">Student Dashboard — Patrick Muli (C026-01-0001/2023)</h2>
+                    <span>Enrolled Credits: 12 / 24</span>
+                </div>
+                <div class="dash-body">
+                    <div class="stats-cards">
+                        <div class="stat-box"><div class="stat-val">12</div><div class="stat-lbl">Registered Credits</div></div>
+                        <div class="stat-box"><div class="stat-val">4</div><div class="stat-lbl">Active Courses</div></div>
+                        <div class="stat-box"><div class="stat-val">3.82</div><div class="stat-lbl">Current GPA</div></div>
+                        <div class="stat-box"><div class="stat-val">GOOD</div><div class="stat-lbl">Academic Standing</div></div>
+                    </div>
+                    <div style="background:white; padding:24px; border-radius:12px; font-weight:600; text-align:center; color:#1B5E20;">
+                        📅 Dynamic Timetable & Course Catalog Active Prototype
+                    </div>
+                </div>
+            </div>
+            <div class="hotspot-hint">⚡ Press Next Arrow for Database ERD Slide</div>
+        </div>
+
+        <!-- Slide 3: Database ER Diagram Frame -->
+        <div class="slide-frame" id="slide3">
+            <div class="erd-slide">
+                <h2>Relational Database Schema (ER Diagram)</h2>
+                <div class="erd-tables-row">
+                    <!-- Student -->
+                    <div class="erd-card">
+                        <div class="erd-header">Student</div>
+                        <div class="erd-item"><span>student_id</span> <span class="key-pk">PK</span></div>
+                        <div class="erd-item"><span>first_name</span> <span>VARCHAR</span></div>
+                        <div class="erd-item"><span>last_name</span> <span>VARCHAR</span></div>
+                        <div class="erd-item"><span>email</span> <span>VARCHAR</span></div>
+                        <div class="erd-item"><span>gpa</span> <span>DECIMAL</span></div>
+                    </div>
+                    <!-- Enrolment -->
+                    <div class="erd-card">
+                        <div class="erd-header teal">Enrolment</div>
+                        <div class="erd-item"><span>enrolment_id</span> <span class="key-pk">PK</span></div>
+                        <div class="erd-item"><span>student_id</span> <span class="key-fk">FK</span></div>
+                        <div class="erd-item"><span>course_code</span> <span class="key-fk">FK</span></div>
+                        <div class="erd-item"><span>status</span> <span>VARCHAR</span></div>
+                    </div>
+                    <!-- Course -->
+                    <div class="erd-card">
+                        <div class="erd-header">Course</div>
+                        <div class="erd-item"><span>course_code</span> <span class="key-pk">PK</span></div>
+                        <div class="erd-item"><span>title</span> <span>VARCHAR</span></div>
+                        <div class="erd-item"><span>credits</span> <span>INT</span></div>
+                        <div class="erd-item"><span>capacity</span> <span>INT</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Controls Bar -->
+    <div class="proto-bottombar">
+        <button class="nav-arrow" onclick="prevSlide()">◀</button>
+        <span style="font-size:0.85rem; color:var(--text-muted);">Use Left / Right Arrows to presentation navigate</span>
+        <button class="nav-arrow" onclick="nextSlide()">▶</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 3;
+
+        function updateSlide() {
+            document.querySelectorAll('.slide-frame').forEach((s, idx) => {
+                s.classList.toggle('active', idx + 1 === currentSlide);
+            });
+            document.getElementById('slideCounter').textContent = `Slide ${currentSlide} of ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function restartPresentation() {
+            currentSlide = 1;
+            updateSlide();
+        }
+
+        // Keyboard listener
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>
